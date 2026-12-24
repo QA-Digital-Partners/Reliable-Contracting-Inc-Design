@@ -2,6 +2,10 @@
 
 Responder a la persona en español. El contenido del sitio va en inglés.
 
+## Ramas
+
+- Todo el trabajo se hace y se sube en la rama `last-version`. No crear más ramas.
+
 ## Diseño y Astro
 
 - `design/` contiene solo los diseños (HTML, CSS y JS estáticos). Todo diseño nuevo o ajuste de diseño se hace ahí.
