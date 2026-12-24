@@ -7,6 +7,7 @@ Responder a la persona en español. El contenido del sitio va en inglés.
 - `design/` contiene solo los diseños (HTML, CSS y JS estáticos). Todo diseño nuevo o ajuste de diseño se hace ahí.
 - `src/` es el sitio en Astro. Pasar una página de `design/` a Astro **únicamente cuando la persona lo solicite**, y solo la página que pidió. Un cambio en `design/` no se replica en `src/` sin que lo pida.
 - Al pasar una página, el resultado debe verse y moverse igual que su diseño. El diseño original se queda en `design/`.
+- Los estilos de `src/` van con clases de Tailwind y los tokens de `src/styles/global.css`; CSS aparte solo para animaciones, máscaras y degradados compuestos. `design/` sigue en CSS normal.
 - Al agregar un diseño o pasar una página, actualizar la tabla "Estado de las páginas" de `README.md`.
 
 ## Páginas de diseño

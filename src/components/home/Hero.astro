@@ -6,29 +6,42 @@ import hero3 from '../../assets/img/hero/3.jpg';
 import hero4 from '../../assets/img/hero/4.jpg';
 import hero5 from '../../assets/img/hero/5.jpg';
 import hero6 from '../../assets/img/hero/6.jpg';
-import '../../styles/home/hero.css';
+
+const photos = [
+  { photo: hero1, alt: 'Commercial building corner clad in dark standing metal panels' },
+  { photo: hero2, alt: 'Installer fastening a metal wall panel from a lift' },
+  { photo: hero3, alt: 'Perforated metal panel facade above a building entrance' },
+  { photo: hero4, alt: 'Data center entrance with dark metal panels at dusk' },
+  { photo: hero5, alt: 'Metal coping along a roof edge' },
+  { photo: hero6, alt: 'Ribbed metal wall panels on a building corner' },
+];
 ---
 
-<section class="hero" id="home">
-  <div class="hero-text">
-    <h2 data-letters>Architectural Metal for Commercial Builds</h2>
-    <h1 data-letters>Architectural Metal Panel, Sheet Metal &amp; Coping Subcontractor in Maryland and Virginia</h1>
-    <div class="hero-actions">
+{/* On computers the title is so tall that the space around it follows the window height, to keep the buttons in view.
+    From 1360px it fits in three lines, so the hero gets its full air back */}
+<section class="hero overflow-hidden bg-carbon pt-[calc(var(--header)+clamp(76px,min(13vw,20vh),200px))] pb-(--section) text-white lg:pt-[calc(var(--header)+clamp(48px,11vh,160px))] min-[1360px]:pt-[calc(var(--header)+clamp(76px,17vh,200px))]" id="home">
+  {/* Two blurred stains sit behind the text */}
+  <div
+    class:list={[
+      'relative isolate mx-auto max-w-[1560px] px-(--gutter) text-center lg:px-8',
+      'before:pointer-events-none before:absolute before:top-[-6%] before:left-1/2 before:-z-1 before:ml-[clamp(-270px,-19vw,-140px)] before:aspect-[1.2] before:w-[clamp(300px,46vw,640px)] before:rounded-[62%_47%_82%_35%] before:bg-[linear-gradient(220deg,#3a40ff,var(--color-blue)_50%,var(--color-blue-deep))] before:opacity-85 before:blur-[55px]',
+      'after:pointer-events-none after:absolute after:bottom-[-4%] after:left-1/2 after:-z-1 after:ml-[clamp(-400px,-28vw,-150px)] after:aspect-[1.1] after:w-[clamp(170px,22vw,310px)] after:rounded-[47%_62%_35%_82%] after:bg-yellow after:opacity-34 after:blur-[55px]',
+    ]}
+  >
+    <h2 class="mb-9 text-[20px] leading-normal font-bold tracking-[0.15em] text-yellow uppercase max-sm:mb-6.5 max-sm:tracking-[0.06em] lg:mb-[clamp(20px,3.6vh,36px)]" data-letters>Architectural Metal for Commercial Builds</h2>
+    <h1 class="leading-[1.08]" data-letters>Architectural Metal Panel, Sheet Metal &amp; Coping Subcontractor in Maryland and Virginia</h1>
+    <div class="relative z-1 mt-15 flex animate-rise flex-wrap justify-center gap-6 max-sm:mt-11.5 max-sm:gap-4.5 max-[441px]:flex-col max-[441px]:items-stretch motion-reduce:animate-none lg:mt-[clamp(36px,6vh,60px)]">
       <Button href="#contact">Request a Quote</Button>
       <Button href="#services" variant="secondary">View Our Services</Button>
     </div>
   </div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  {/* Curved photo carousel: a flat strip that loops behind a curved mask */}
+  <svg class="absolute" width="0" height="0" aria-hidden="true">
     <clipPath id="reel-curve" clipPathUnits="objectBoundingBox"><path d="M0,0 Q.5,.26 1,0 V1 Q.5,.8 0,1 Z"/></clipPath>
   </svg>
-  <div class="reel">
-    <div class="reel-track" id="reel-track">
-      <img src={hero1.src} alt="Commercial building corner clad in dark standing metal panels">
-      <img src={hero2.src} alt="Installer fastening a metal wall panel from a lift">
-      <img src={hero3.src} alt="Perforated metal panel facade above a building entrance">
-      <img src={hero4.src} alt="Data center entrance with dark metal panels at dusk">
-      <img src={hero5.src} alt="Metal coping along a roof edge">
-      <img src={hero6.src} alt="Ribbed metal wall panels on a building corner">
+  <div class="group mt-24 [clip-path:url(#reel-curve)] max-sm:mt-21">
+    <div class="flex w-max animate-reel group-hover:[animation-play-state:paused] max-sm:[animation-duration:48s] motion-reduce:animate-none" id="reel-track">
+      {photos.map(({ photo, alt }) => <img class="mr-(--gap) h-[43vw] w-[22vw] max-w-none flex-none object-cover max-lg:h-[66vw] max-lg:w-[34vw] max-sm:mr-3.5 max-sm:h-[104vw] max-sm:w-[54vw]" src={photo.src} alt={alt}>)}
     </div>
   </div>
 </section>

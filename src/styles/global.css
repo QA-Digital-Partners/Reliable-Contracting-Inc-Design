@@ -1,0 +1,79 @@
+@import 'tailwindcss' source('../');
+
+/* Tokens from the Reliable Contracting Inc. design system. Each one is also a Tailwind class: bg-yellow, text-ink, ease-luxe... */
+@theme static {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-carbon: #08090b;
+  --color-blue: #262ab4;
+  --color-blue-deep: #181d53;
+  --color-yellow: #ffdd2b;
+  --color-light: #f2f3f3;
+  --color-cement: #e9ebec;
+  --color-ink: #101215;
+  --color-muted: #5d6169;
+
+  --font-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+
+  /* Motion is slow and soft everywhere: gentle start, long settle, no bounce */
+  --ease-luxe: cubic-bezier(0.4, 0, 0.1, 1);
+  --ease-settle: cubic-bezier(0.2, 0.6, 0.2, 1);
+
+  /* Tailwind's max-* stops just below the number: max-sm is up to 640px, max-nav up to 960px */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 641px;
+  --breakpoint-nav: 961px;
+  --breakpoint-lg: 1025px;
+  --breakpoint-xl: 1180px;
+
+  --animate-rise: rise 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s backwards;
+  --animate-reel: reel 64s linear infinite;
+  --animate-seal: spin 18s linear infinite;
+  @keyframes rise { from { opacity: 0; transform: translateY(60px); } }
+  @keyframes reel { to { transform: translateX(-50%); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+}
+
+/* Sizes that change with the screen. In classes: px-(--gutter), h-(--header), duration-(--slow)... */
+:root {
+  color-scheme: light;
+  --max: 1320px;
+  --gutter: 56px;
+  --section: 104px;
+  --gap: 24px;
+  --header: 92px;
+  --h1: 90px; /* the main title: 90 desktop, 68 tablet, about 42 phone */
+  --h2: 85px; /* every section title: 85 desktop, 55 tablet, 40 phone */
+  --ease: var(--ease-luxe);
+  --slow: 800ms;
+  --soft: 550ms;
+}
+@media (max-width: 1024px) { :root { --section: 76px; --gutter: 36px; --h1: 68px; --h2: 55px; } }
+@media (max-width: 640px) { :root { --section: 55px; --gutter: 18px; --header: 80px; --h1: clamp(40px, 10.9vw, 46px); --h2: 40px; } }
+
+/* hover also answers to a tap, as in the design */
+@custom-variant hover (&:hover);
+/* point: under the mouse or reached with the keyboard */
+@custom-variant point (&:is(:hover, :focus-visible));
+/* mouse: only where there is a real pointer */
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
+/* upright: tablets and phones held upright; upright-phone: only phones */
+@custom-variant upright (@media (max-aspect-ratio: 6/5));
+@custom-variant upright-phone (@media (max-width: 699px) and (max-aspect-ratio: 6/5));
+
+@layer base {
+  * { min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--header); }
+  body { background: var(--color-light); color: var(--color-ink); font: 400 16px/1.68 var(--font-sans); overflow-x: clip; }
+  :focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 3px; }
+  h1, h2 { font-weight: 500; letter-spacing: -0.04em; word-spacing: 0.04em; text-wrap: balance; }
+  h1 { font-size: var(--h1); line-height: 1.04; }
+  h2 { font-size: var(--h2); line-height: 1.1; }
+  h2 b { color: var(--color-blue); font-weight: inherit; }
+  strong { font-weight: 700; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button, .button::before, .button *, .header *, .header *::before, .header *::after { transition: none !important; }
+}

@@ -17,6 +17,7 @@ for (const heading of still ? [] : document.querySelectorAll('[data-letters]')) 
 for (const intro of still ? [] : document.querySelectorAll('[data-words]')) {
   const words = intro.textContent.trim().split(/\s+/).map(word => {
     const span = document.createElement('span');
+    span.className = 'whitespace-nowrap transition-opacity duration-600 ease-linear';
     span.textContent = word;
     return span;
   });

@@ -19,7 +19,7 @@ if (!still) {
     return texts.map((text, i) => {
       const word = text.textContent;
       const whole = document.createElement('span');
-      whole.className = 'visually-hidden';
+      whole.className = 'sr-only';
       whole.textContent = word;
       const drawn = document.createElement('span');
       drawn.setAttribute('aria-hidden', 'true');

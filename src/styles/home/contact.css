@@ -1,16 +1,16 @@
-/* Contact: title, a metal plate hanging from a rope, and the form. scripts/home/contact.js swings the plate.
-   --w is the plate's width; --drop is how far down the eyelet hangs from the top of the section. */
-.scope { scroll-margin-top: calc(-1 * var(--header)); --lift: clamp(90px, 10vw, 160px); --w: clamp(236px, 19.4vw, 340px); --drop: min(40svh, calc(var(--w) * 1.44)); position: relative; z-index: 5; isolation: isolate; overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1.12fr); column-gap: clamp(20px, 2.4vw, 48px); --below: clamp(0px, 178px - (max(100svh, 780px) - 774px) / 2, 178px); /* 250px from the button to the footer, whatever the window height */ min-height: calc(max(100svh, 780px) + var(--below)); padding: 0 clamp(36px, 5vw, 96px) var(--below); background: var(--carbon); color: #fff; }
-.contact-text, .contact-form { align-self: center; padding-block: calc(var(--header) + 40px) 72px; }
-.contact-text { position: relative; z-index: 1; pointer-events: none; }
-.contact-text::before { content: ""; display: block; width: 104px; height: 6px; margin-bottom: 38px; background: var(--yellow); transition: transform 1200ms var(--ease); transform-origin: 0 50%; }
-.scope h2 { line-height: 1.08; white-space: nowrap; }
-.contact-text p { max-width: 19em; margin: 34px 0 0; color: rgb(255 255 255 / 0.7); font-size: clamp(18px, 1.45vw, 22px); line-height: 1.55; }
-.contact-stage { --mid: 47%; position: relative; min-height: calc(var(--drop) + var(--w) * 1.5); }
+/* What Tailwind classes can't say clearly: the hanging plate, the line under each field and how everything comes in.
+   scripts/home/contact.js swings the plate. The rest is in Contact.astro.
+   --w is the plate's width; --drop is how far down the eyelet hangs from the top of the section;
+   --below leaves 250px from the button to the footer, whatever the window height. */
+.scope { --lift: clamp(90px, 10vw, 160px); --w: clamp(236px, 19.4vw, 340px); --drop: min(40svh, calc(var(--w) * 1.44)); --below: clamp(0px, 178px - (max(100svh, 780px) - 774px) / 2, 178px); }
+.contact-stage { --mid: 47%; }
+@media (max-width: 1179px) { .scope { --below: 96px; --w: clamp(92px, 30vw, 290px); --drop: calc(var(--w) * 0.5 + 170px); } .contact-stage { --mid: 45%; } }
+@media (max-width: 640px) { .scope { --w: clamp(84px, 28.5vw, 180px); } .contact-stage { --mid: 54%; } }
+
 .contact-stage::before { content: ""; position: absolute; z-index: -1; top: calc(var(--drop) - var(--w) * 0.35); left: var(--mid); width: calc(var(--w) * 2.5); height: calc(var(--w) * 1.9); margin-left: calc(var(--w) * -1.5); background: radial-gradient(closest-side, rgb(38 42 180 / 0.62), rgb(38 42 180 / 0.2) 55%, transparent); }
 /* The rope starts up in the gallery's last stretch of black (--lift) and fades in from the dark, so its end is never seen */
 .shaft { position: absolute; top: calc(-1 * var(--lift)); bottom: calc(var(--w) * -0.3); left: calc(var(--mid) - var(--w) * 2.4); width: calc(var(--w) * 4.8); overflow: clip; pointer-events: none; }
-.shaft::after { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: calc(var(--lift) * 1.75); background: linear-gradient(var(--carbon) 6px, rgb(8 9 11 / 0.84) 28%, rgb(8 9 11 / 0.45) 60%, rgb(8 9 11 / 0)); }
+.shaft::after { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: calc(var(--lift) * 1.75); background: linear-gradient(var(--color-carbon) 6px, rgb(8 9 11 / 0.84) 28%, rgb(8 9 11 / 0.45) 60%, rgb(8 9 11 / 0)); }
 .hang { position: absolute; top: 0; left: 50%; width: var(--w); height: calc(var(--drop) + var(--lift)); margin-left: calc(var(--w) / -2); transform-origin: 50% 0; perspective: 1100px; perspective-origin: 50% 100%; will-change: transform; }
 .rope { position: absolute; bottom: 0; left: 50%; width: calc(var(--w) * 32 / 600); max-width: none; height: auto; margin-left: calc(var(--w) * -15.6 / 600); pointer-events: none; }
 .plate { pointer-events: auto; position: absolute; top: calc(var(--drop) + var(--lift) - var(--w) * 57 / 600); left: calc(50% - var(--w) * 303.7 / 600); width: var(--w); transform-origin: 50.6% 7.2%; will-change: transform; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
@@ -20,48 +20,19 @@
 .plate::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(70 88 255 / 0.95) 2.6%, rgb(60 72 255 / 0.3) 3.4%, transparent 26%), linear-gradient(100deg, transparent 34%, rgb(255 255 255 / 0.2) 50%, transparent 66%) calc(50% + var(--shine, 0) * 1%) 0 / 260% 100% no-repeat; mix-blend-mode: screen; -webkit-mask: url(../../assets/img/contact/plate.webp) 0 0 / 100% 100%; mask: url(../../assets/img/contact/plate.webp) 0 0 / 100% 100%; pointer-events: none; }
 .floor { position: absolute; z-index: -1; top: calc(var(--drop) + var(--w) * 1.33); left: var(--mid); width: calc(var(--w) * 1.25); height: calc(var(--w) * 0.13); margin-left: calc(var(--w) * -0.625); background: radial-gradient(closest-side, #000, rgb(0 0 0 / 0.7) 45%, transparent); }
 .contact-stage::after { content: ""; position: absolute; z-index: -2; top: calc(var(--drop) + var(--w) * 1.2); left: var(--mid); width: calc(var(--w) * 3); height: calc(var(--w) * 0.5); margin-left: calc(var(--w) * -1.5); background: radial-gradient(closest-side, rgb(120 130 170 / 0.24), transparent); }
-.contact-form { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
-.contact-form > * { grid-column: 1 / -1; }
-.contact-form > .half { grid-column: auto; }
-.form-title { margin: 0; font-size: 20px; line-height: 1.4; color: rgb(255 255 255 / 0.86); }
-.field { margin: 0; padding: 0; border: 0; }
-.field :is(label:not(.chip), legend) { display: block; padding: 0; color: rgb(255 255 255 / 0.66); font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; transition: color var(--soft) var(--ease); }
-.field:focus-within :is(label:not(.chip), legend) { color: var(--yellow); }
-.field :is(input:not([type="checkbox"]), textarea) { display: block; width: 100%; height: 48px; padding: 8px 0; border: 0; border-radius: 0; background: linear-gradient(var(--yellow), var(--yellow)) 0 100% / 0 2px no-repeat, linear-gradient(rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.38)) 0 100% / 100% 1px no-repeat; color: #fff; font: 400 18px/1.5 var(--font); outline: 0; color-scheme: dark; transition: background-size var(--slow) var(--ease); }
-.field textarea { height: 104px; resize: vertical; }
-.field :is(input, textarea):focus { background-size: 100% 2px, 100% 1px; }
-.field :is(input, textarea):-webkit-autofill { -webkit-text-fill-color: #fff; box-shadow: inset 0 0 0 99px #12141a; }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-.chip { position: relative; cursor: pointer; }
-.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.chip span { display: block; padding: 10px 16px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.32); font-size: 15px; font-weight: 500; line-height: 24px; transition: background-color var(--soft) var(--ease), color var(--soft) var(--ease), box-shadow var(--soft) var(--ease); }
-.chip:hover span { box-shadow: inset 0 0 0 1px #fff; }
-.chip input:checked + span { background: var(--yellow); color: var(--ink); box-shadow: inset 0 0 0 1px var(--yellow); }
-.chip input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 3px; }
-.contact-form .button { --size: 66px; width: 100%; padding: 0; border: 0; font: 700 17px/1.3 var(--font); cursor: pointer; }
-.form-note { margin: -10px 0 0; color: rgb(255 255 255 / 0.72); font-size: 14px; line-height: 1.6; }
-.form-note:empty { display: none; }
+
+/* The line under a field turns yellow from left to right */
+.form-line { background: linear-gradient(var(--color-yellow), var(--color-yellow)) 0 100% / 0 2px no-repeat, linear-gradient(rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.38)) 0 100% / 100% 1px no-repeat; transition: background-size var(--slow) var(--ease); }
+.form-line:focus { background-size: 100% 2px, 100% 1px; }
+.form-line:-webkit-autofill { -webkit-text-fill-color: #fff; box-shadow: inset 0 0 0 99px #12141a; }
+
 /* The plate comes down on its rope, then the form rises line by line */
 .scope.moving .lower { transition: transform 1900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 .scope.moving:not(.in) .lower { transform: translateY(calc((var(--drop) + var(--lift) + var(--w) * 1.4) * -1)); transition-duration: 0s; }
 .scope.moving:not(.in) .contact-text::before { transform: scaleX(0); }
 .scope.moving :is(.contact-text p, .contact-form > *) { transition: opacity 1100ms var(--ease) var(--wait, 700ms), translate 1300ms cubic-bezier(0.2, 0.6, 0.2, 1) var(--wait, 700ms); }
 .scope.moving:not(.in) :is(.contact-text p, .contact-form > *) { opacity: 0; translate: 0 30px; }
-/* Tablets and phones: title on the left with the plate hanging at its right, and the form under both */
-@media (max-width: 1179px) {
-  .scope { --below: 96px; --w: clamp(92px, 30vw, 290px); --drop: calc(var(--w) * 0.5 + 170px); grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); min-height: 0; padding-inline: var(--gutter); }
-  .contact-stage { --mid: 45%; min-height: calc(var(--drop) + var(--w) * 1.62); }
-  .contact-text { padding-bottom: 20px; }
-  .contact-form { grid-column: 1 / -1; padding-block: 44px 92px; }
-}
-@media (max-width: 640px) {
-  .scope { column-gap: 8px; --w: clamp(84px, 28.5vw, 180px); }
-  .contact-stage { --mid: 54%; }
-  .contact-text::before { width: 72px; height: 5px; margin-bottom: 24px; }
-  .contact-text p { margin-top: 22px; font-size: 17px; }
-  .contact-form { gap: 26px 18px; }
-}
-@media (max-width: 400px) { .contact-form > .half { grid-column: 1 / -1; } .contact-form .button .label { padding-inline: 16px 10px; } }
+
 @media (prefers-reduced-motion: reduce) { .plate { rotate: 5deg; } }
 
 @media (hover: hover) and (pointer: fine) { .scope.follow .plate { cursor: none; } }

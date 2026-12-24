@@ -3,16 +3,17 @@ import welcome from '../../assets/img/welcome.jpg';
 import '../../styles/home/welcome.css';
 ---
 
-<section class="welcome" id="welcome"><div class="wrap">
-  <h2 data-letters>Welcome to <br><b>Reliable Contracting Inc.</b></h2>
-  <div class="welcome-photo">
-    <div class="frame"><img src={welcome.src} alt="Commercial building entrance clad in dark metal panels and light standing seam"></div>
-    <div class="seal">
-      <svg viewBox="0 0 200 200" role="img" aria-label="20+ years of hands-on experience">
+{/* The title starts just right of the seal, so it can sit close to the photo */}
+<section class="px-(--gutter) py-[clamp(84px,12vw,180px)]" id="welcome"><div class="mx-auto grid max-w-[1120px] grid-cols-2 items-center gap-x-[clamp(44px,7vw,104px)] [--seal:176px] max-[761px]:grid-cols-1 max-[761px]:gap-y-11 max-[761px]:[--seal:140px]">
+  <h2 class="col-span-full mb-8.5 ml-[calc(var(--seal)/2+30px)] max-[1301px]:mb-[calc(var(--seal)/2+28px)] max-[1301px]:ml-0 max-[761px]:mb-[calc(var(--seal)/2-16px)] min-[1301px]:whitespace-nowrap" data-letters>Welcome to <br><b>Reliable Contracting Inc.</b></h2>
+  <div class="relative max-[761px]:ml-auto max-[761px]:w-[86%]">
+    <div class="frame aspect-[0.8] overflow-hidden"><img class="size-full object-cover" src={welcome.src} alt="Commercial building entrance clad in dark metal panels and light standing seam"></div>
+    <div class="absolute top-[calc(var(--seal)/-2)] left-[calc(var(--seal)/-2)] grid size-(--seal) place-items-center rounded-full bg-[radial-gradient(circle_closest-side,transparent_64%,var(--color-yellow)_65%,var(--color-yellow)_99%,transparent)] max-[1301px]:-left-7 max-[761px]:-left-12">
+      <svg class="size-full animate-seal overflow-visible motion-reduce:animate-none" viewBox="0 0 200 200" role="img" aria-label="20+ years of hands-on experience">
         <path id="seal-path" d="M100,100 m0,76 a76,76 0 1,1 0.01,0" fill="none"/>
-        <text><textPath href="#seal-path" textLength="470" lengthAdjust="spacing">20+ years of hands-on experience •</textPath></text>
+        <text class="fill-ink text-[17px] leading-normal font-bold uppercase"><textPath href="#seal-path" textLength="470" lengthAdjust="spacing">20+ years of hands-on experience •</textPath></text>
       </svg>
     </div>
   </div>
-  <p id="intro" data-words>We are an owner-led specialty firm installing architectural metal systems for commercial, industrial, and data center projects, and our owner brings more than 20 years of hands-on industry experience to every package we take on.</p>
+  <p class="text-[clamp(20px,1.8vw,26px)] leading-[1.62] tracking-[-0.015em]" id="intro" data-words>We are an owner-led specialty firm installing architectural metal systems for commercial, industrial, and data center projects, and our owner brings more than 20 years of hands-on industry experience to every package we take on.</p>
 </div></section>

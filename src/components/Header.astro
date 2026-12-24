@@ -6,7 +6,6 @@ import panels from '../assets/img/services/1.jpg';
 import perforated from '../assets/img/services/2.jpg';
 import sheetMetal from '../assets/img/services/3.jpg';
 import { company, links, phone, phoneLink, services } from '../data/site';
-import '../styles/header.css';
 
 // The yellow block of the menu rests on the current page
 export interface Props {
@@ -16,6 +15,10 @@ export interface Props {
 const { current } = Astro.props;
 const mark = (page: Props['current']) => (page === current ? 'page' : undefined);
 
+// The scripts add .lit to the item under the yellow block, and .open to the menu and to the Services item
+const item = 'max-nav:translate-y-8.5 max-nav:border-b max-nav:border-white/16 max-nav:opacity-0 max-nav:transition-[opacity,translate] max-nav:duration-(--slow) max-nav:ease-luxe max-nav:group-[.open]/nav:translate-y-0 max-nav:group-[.open]/nav:opacity-100 max-nav:group-[.open]/nav:delay-(--wait)';
+const top = 'top flex h-10.5 cursor-pointer items-center gap-2.25 px-5.5 text-[16px] leading-none font-normal text-white transition-[color] duration-(--soft) ease-luxe [&.lit]:text-ink max-nav:h-21 max-nav:w-full max-nav:justify-between max-nav:px-0 max-nav:text-[38px] max-nav:font-medium max-nav:tracking-[-0.04em] max-nav:[&.lit]:text-yellow';
+
 const menu = [
   { ...services.panels, text: 'Seams, reveals and trims aligned to the drawings.', photo: panels },
   { ...services.perforated, text: 'Hole patterns kept in line across adjoining panels.', photo: perforated },
@@ -23,39 +26,65 @@ const menu = [
 ];
 ---
 
-<header class="header" id="header">
-  <div class="wrap">
-    <a class="logo" href={links.home}><img src={logo.src} alt={company}></a>
+{/* Black glass. It sits on a pseudo-element so the drop-down can have its own glass */}
+<header class="header sticky top-0 z-10 -mb-(--header) px-(--gutter) text-white before:absolute before:inset-0 before:-z-1 before:border-b before:border-white/12 before:bg-carbon/80 before:backdrop-blur-[20px] before:backdrop-saturate-150" id="header">
+  <div class="relative mx-auto grid h-(--header) max-w-(--max) grid-cols-[1fr_auto_1fr] items-center gap-6 max-nav:grid-cols-[1fr_auto_auto] max-nav:gap-2.5">
+    <a class="justify-self-start" href={links.home}><img class="h-[calc(var(--header)-16px)] w-auto" src={logo.src} alt={company}></a>
 
-    <nav class="nav" id="nav" aria-label="Main">
-      <ul class="bar" id="bar">
-        <li class="marker" id="marker" aria-hidden="true"></li>
-        <li><a class="top" href={links.home} aria-current={mark('home')}><span>Home</span></a></li>
-        <li class="has-drop" id="services-item">
-          <button class="top" id="services-toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-current={mark('services')}><span>Services</span><svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
-          <div class="drop" id="services-menu">
-            <div class="drop-panel">
-              <ul class="drop-list">
+    {/* On small screens the menu fills the screen */}
+    <nav
+      class:list={[
+        'group/nav max-nav:invisible max-nav:fixed max-nav:inset-x-0 max-nav:top-(--header) max-nav:bottom-0 max-nav:overflow-y-auto max-nav:bg-carbon/82 max-nav:px-(--gutter) max-nav:pt-5 max-nav:pb-10 max-nav:backdrop-blur-[24px]',
+        'max-nav:[clip-path:inset(0_0_100%)] max-nav:[transition:clip-path_var(--slow)_var(--ease),visibility_0s_var(--slow)]',
+        'max-nav:[&.open]:visible max-nav:[&.open]:delay-0 max-nav:[&.open]:[clip-path:inset(0)]',
+      ]}
+      id="nav"
+      aria-label="Main"
+    >
+      <ul class="relative isolate flex bg-white/10 p-1.5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)] max-nav:block max-nav:bg-transparent max-nav:p-0 max-nav:shadow-none" id="bar">
+        {/* The yellow block slides under the item being pointed at and rests on the current page */}
+        <li class="absolute inset-y-1.5 left-0 -z-1 w-[var(--w,0)] translate-x-[var(--x,6px)] bg-yellow transition-[translate,width] duration-(--slow) ease-luxe max-nav:hidden" id="marker" aria-hidden="true"></li>
+        <li class:list={[item, '[--wait:100ms]']}><a class={top} href={links.home} aria-current={mark('home')}><span>Home</span></a></li>
+        <li class:list={[item, 'group/drop [--wait:160ms]']} id="services-item">
+          <button class={top} id="services-toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-current={mark('services')}><span>Services</span><svg class="size-3 fill-none stroke-current stroke-2 transition-transform duration-(--slow) ease-luxe group-[.open]/drop:rotate-180 max-nav:size-6" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+          {/* The list on the left changes the photo on the right */}
+          <div
+            class:list={[
+              'invisible group-[.open]/drop:delay-0',
+              'nav:absolute nav:top-full nav:left-1/2 nav:ml-[calc(var(--panel)/-2)] nav:w-(--panel) nav:pt-4.75 nav:[--panel:min(920px,calc(100vw_-_2_*_var(--gutter)))] nav:[transition:visibility_0s_var(--slow)] nav:group-[.open]/drop:visible',
+              'max-nav:grid max-nav:grid-rows-[0fr] max-nav:[transition:grid-template-rows_var(--slow)_var(--ease),visibility_0s_var(--slow)] max-nav:group-[.open]/drop:grid-rows-[1fr] max-nav:group-[.open]/drop:[visibility:inherit]',
+            ]}
+            id="services-menu"
+          >
+            <div
+              class:list={[
+                'max-nav:overflow-hidden nav:grid nav:grid-cols-[minmax(0,1fr)_340px] nav:bg-carbon/66 nav:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)] nav:backdrop-blur-[26px] nav:backdrop-saturate-150',
+                'nav:transition-[clip-path] nav:duration-(--slow) nav:ease-luxe nav:[clip-path:inset(0_0_100%)] nav:group-[.open]/drop:[clip-path:inset(0)]',
+              ]}
+            >
+              <ul class="max-nav:mb-6 max-nav:bg-white/8">
                 {menu.map(({ name, href, text }, i) => (
-                  <li><a href={href} data-photo={i}>
-                    <span><strong>{name}</strong><small>{text}</small></span>
-                    <Arrow />
-                  </a></li>
+                  <li class:list={['not-first:border-t not-first:border-white/14 nav:translate-y-3 nav:opacity-0 nav:transition-[opacity,translate] nav:duration-(--slow) nav:ease-luxe nav:group-[.open]/drop:translate-y-0 nav:group-[.open]/drop:opacity-100 nav:group-[.open]/drop:delay-(--late)', ['[--late:120ms]', '[--late:210ms]', '[--late:300ms]'][i]]}>
+                    <a class="group relative isolate flex items-center justify-between gap-6 px-7 py-6.25 transition-[color] duration-(--soft) ease-luxe before:absolute before:inset-0 before:-z-1 before:bg-yellow before:opacity-0 before:transition-opacity before:duration-(--soft) before:ease-luxe point:text-ink point:[--go:1] point:before:opacity-100 max-nav:px-4.5 max-nav:py-5" href={href} data-photo={i}>
+                      <span><strong class="block text-[20px] leading-tight font-semibold tracking-[-0.02em] max-nav:text-[18px]">{name}</strong><small class="mt-1.25 block text-[15px] leading-normal text-[#d3d6da] transition-[color] duration-(--soft) ease-luxe group-point:text-ink">{text}</small></span>
+                      <Arrow size="large" class="size-6" />
+                    </a>
+                  </li>
                 ))}
               </ul>
-              <div class="drop-photos" aria-hidden="true">
-                {menu.map(({ photo }, i) => <img src={photo.src} alt="" class={i === 0 ? 'on' : undefined}>)}
+              <div class="relative overflow-hidden max-nav:hidden" id="services-photos" aria-hidden="true">
+                {menu.map(({ photo }, i) => <img src={photo.src} alt="" class:list={['absolute inset-0 size-full object-cover opacity-0 [transition:opacity_900ms_var(--ease)_350ms] [&.on]:z-1 [&.on]:opacity-100 [&.on]:delay-0', i === 0 && 'on']}>)}
               </div>
             </div>
           </div>
         </li>
-        <li><a class="top" href={links.about} aria-current={mark('about')}><span>About</span></a></li>
-        <li><a class="top" href={links.contact} aria-current={mark('contact')}><span>Contact</span></a></li>
+        <li class:list={[item, '[--wait:220ms]']}><a class={top} href={links.about} aria-current={mark('about')}><span>About</span></a></li>
+        <li class:list={[item, '[--wait:280ms]']}><a class={top} href={links.contact} aria-current={mark('contact')}><span>Contact</span></a></li>
       </ul>
     </nav>
 
-    <Button href={phoneLink} variant="secondary" icon="phone">Call {phone}</Button>
-    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+    <Button href={phoneLink} variant="secondary" size="header" icon="phone">Call {phone}</Button>
+    <button class="group relative hidden size-12 cursor-pointer bg-yellow max-nav:block" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="absolute top-4.5 left-3 h-0.75 w-6 bg-ink transition-transform duration-(--slow) ease-luxe group-aria-expanded:translate-y-[4.5px] group-aria-expanded:rotate-45"></span><span class="absolute top-6.75 left-3 h-0.75 w-6 bg-ink transition-transform duration-(--slow) ease-luxe group-aria-expanded:-translate-y-[4.5px] group-aria-expanded:-rotate-45"></span></button>
   </div>
 </header>
 

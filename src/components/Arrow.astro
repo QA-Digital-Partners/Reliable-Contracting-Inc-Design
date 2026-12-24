@@ -1,11 +1,18 @@
 ---
-// The icon is drawn twice: on hover the first one leaves and the second takes its place.
+// The icon is drawn twice: the first one leaves diagonally and the second takes its place.
+// The parent starts it by setting --go to 1, usually with point:[--go:1].
 // The symbols are in layouts/Layout.astro
 interface Props {
   icon?: 'arrow' | 'phone';
+  class?: string;
+  size?: 'normal' | 'large';
 }
 
-const { icon = 'arrow' } = Astro.props;
+const { icon = 'arrow', class: className, size = 'normal' } = Astro.props;
+const svg = [
+  '[grid-area:1/1] fill-none stroke-current transition-transform duration-(--slow) ease-luxe',
+  size === 'large' ? 'size-6 stroke-[2.2] [--travel:26px]' : 'size-5.5 stroke-[2.4] [--travel:40px]',
+];
 ---
 
-<span class="icon"><svg aria-hidden="true"><use href={`#i-${icon}`}/></svg><svg aria-hidden="true"><use href={`#i-${icon}`}/></svg></span>
+<span class:list={['grid flex-none overflow-hidden', className]}><svg class:list={[svg, 'translate-x-[calc(var(--go,0)*var(--travel))] translate-y-[calc(var(--go,0)*var(--travel)*-1)]']} aria-hidden="true"><use href={`#i-${icon}`}/></svg><svg class:list={[svg, 'translate-x-[calc((var(--go,0)-1)*var(--travel))] translate-y-[calc((1-var(--go,0))*var(--travel))]']} aria-hidden="true"><use href={`#i-${icon}`}/></svg></span>

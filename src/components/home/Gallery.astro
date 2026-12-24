@@ -31,19 +31,26 @@ const columns = [
     { photo: gallery1, alt: 'Lit entrance of a metal-clad commercial building at dusk' },
   ],
 ];
+
+// How far each column drifts. On phones they are two columns, and the third one closes them as a block of three
+const places = [
+  '[--drift:26svh] max-[601px]:[--drift:16svh]',
+  '[--drift:12svh] max-[601px]:[--drift:8svh]',
+  '[--drift:26svh] max-[601px]:col-span-full max-[601px]:grid-cols-2 max-[601px]:grid-rows-[auto_1fr] max-[601px]:[--drift:8svh] max-[601px]:*:first:row-[1/3]',
+];
 ---
 
-<section class="gallery" id="gallery">
-  <div class="gallery-room" id="gallery-room">
-    <h2>Project <b>Gallery</b></h2>
-    <div class="gallery-grid" id="gallery-grid">
-      {columns.map(photos => (
-        <ul>
-          {photos.map(({ photo, alt }) => <li><img src={photo.src} width={photo.width} height={photo.height} loading="lazy" alt={alt}></li>)}
+<section class="gallery group pointer-events-none relative isolate z-4 flow-root scroll-mt-[calc(var(--lead)+var(--header)+7svh)] text-white [--lead:14svh] motion-reduce:scroll-mt-0 motion-reduce:pt-[calc(var(--header)+20px)] motion-reduce:[--lead:0px] [&.open]:pointer-events-auto" id="gallery">
+  <div class="gallery-room relative top-[calc(-1*var(--lead))] mb-[calc(-1*var(--lead))] px-(--edge) pb-[clamp(90px,10vw,160px)] opacity-0 transition-opacity duration-400 ease-linear [--edge:clamp(16px,1.8vw,32px)] group-[.open]:opacity-100 motion-reduce:transition-none max-[601px]:[--edge:var(--gutter)]" id="gallery-room">
+    <h2 class="text-center">Project <b class="text-yellow">Gallery</b></h2>
+    <div class="gallery-grid mt-[11svh] grid grid-cols-3 items-start gap-4 motion-reduce:mt-15 max-[601px]:grid-cols-2 max-[601px]:gap-2.5" id="gallery-grid">
+      {columns.map((photos, i) => (
+        <ul class:list={['grid gap-4 [transform:translateY(calc(var(--drift)_*_(1_-_var(--p,1))))] max-[601px]:gap-2.5', places[i]]}>
+          {photos.map(({ photo, alt }) => <li class="overflow-hidden"><img class="h-auto w-full transition-transform duration-1800 ease-settle hover:[transform:scale(1.035)] motion-reduce:transition-none" src={photo.src} width={photo.width} height={photo.height} loading="lazy" alt={alt}></li>)}
         </ul>
       ))}
     </div>
-    <div class="gallery-more">
+    <div class="mt-[clamp(108px,12vw,200px)] flex justify-center">
       <Button href="#gallery">View All Gallery</Button>
     </div>
   </div>

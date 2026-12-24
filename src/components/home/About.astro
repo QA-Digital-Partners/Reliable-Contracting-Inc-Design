@@ -2,39 +2,57 @@
 import Button from '../Button.astro';
 import about from '../../assets/img/about.jpg';
 import '../../styles/home/about.css';
+
+const standards = [
+  {
+    title: 'Workmanship Held to Specification',
+    text: 'We hold every installation to the drawings and specifications in your contract documents, because the finished building envelope reflects on your firm as much as it does on ours.',
+  },
+  {
+    title: 'Accountability for Our Scope',
+    text: 'We take responsibility for our crew and our work on your site and answer directly for every item in our scope, so your project team has one clear point of contact for it.',
+  },
+  {
+    title: 'Professional Conduct Onsite',
+    text: 'Our crews work with professionalism alongside your other trades and follow your site rules and coordination requirements on data center sites and other commercial builds.',
+  },
+];
+const credentials = [
+  'In business since 2022',
+  'Maryland Business License',
+  'Virginia Business License',
+  'Workers’ Compensation Insurance',
+  'General Liability Insurance',
+];
+
+// Everything shares one grid cell, so the text rises over the pinned photo
+const cell = 'col-start-1 self-start';
+const copy = 'text-[17px] text-pretty text-[#43474f]';
 ---
 
-<section class="about" id="about">
-  <div class="about-head"><h2 data-letters>What Project Managers <b>Verify Before Awarding Work</b></h2></div>
-  <div class="about-stage"><div class="about-photo" id="about-photo"><img src={about.src} width="1672" height="941" loading="lazy" alt="Contractor in a white hard hat holding rolled drawings and looking up at a metal panel facade"></div></div>
-  <div class="about-text" id="about-text">
-    <p class="lead" data-rise>The coverage, licensing, and working standards below give your team a clear basis for evaluating us on your next bid.</p>
-    <div data-rise>
-      <h3>Workmanship Held to Specification</h3>
-      <p>We hold every installation to the drawings and specifications in your contract documents, because the finished building envelope reflects on your firm as much as it does on ours.</p>
-    </div>
-    <div data-rise>
-      <h3>Accountability for Our Scope</h3>
-      <p>We take responsibility for our crew and our work on your site and answer directly for every item in our scope, so your project team has one clear point of contact for it.</p>
-    </div>
-    <div data-rise>
-      <h3>Professional Conduct Onsite</h3>
-      <p>Our crews work with professionalism alongside your other trades and follow your site rules and coordination requirements on data center sites and other commercial builds.</p>
-    </div>
+<section class="about relative grid grid-cols-1 bg-[#fefefe]" id="about">
+  <div class:list={[cell, 'about-head pointer-events-none relative z-2 row-start-1 ml-(--left) pt-(--top) pr-(--gutter) pl-(--side) upright:pr-5 upright-phone:px-(--gutter) upright-phone:pt-[57svh]']}><h2 data-letters>What Project Managers <b>Verify Before Awarding Work</b></h2></div>
+  <div class:list={[cell, 'sticky top-0 row-[1/3] h-lvh']}><div class="about-photo relative size-full overflow-hidden will-change-[width,height,transform]" id="about-photo"><img class="size-full origin-[55%_50%] object-cover" src={about.src} width="1672" height="941" loading="lazy" alt="Contractor in a white hard hat holding rolled drawings and looking up at a metal panel facade"></div></div>
+  <div class:list={[cell, 'relative z-1 row-start-2 mb-[220svh] ml-(--left) grid gap-[clamp(52px,5vw,76px)] pt-[clamp(36px,6svh,60px)] pr-(--gutter) pl-(--side) *:max-w-[560px] motion-reduce:mb-[40svh] upright:pr-5 upright-phone:px-(--gutter) upright-phone:pt-7.5']} id="about-text">
+    <p class="text-[clamp(19px,1.45vw,23px)] leading-[1.55] tracking-[-0.01em] text-pretty" data-rise>The coverage, licensing, and working standards below give your team a clear basis for evaluating us on your next bid.</p>
+    {standards.map(({ title, text }) => (
+      <div data-rise>
+        <h3 class="mb-3.5 text-[clamp(23px,1.75vw,28px)] leading-tight font-medium tracking-[-0.025em]">{title}</h3>
+        <p class={copy}>{text}</p>
+      </div>
+    ))}
     <ul>
-      <li data-rise>In business since 2022</li>
-      <li data-rise>Maryland Business License</li>
-      <li data-rise>Virginia Business License</li>
-      <li data-rise>Workers’ Compensation Insurance</li>
-      <li data-rise>General Liability Insurance</li>
+      {credentials.map(credential => (
+        <li class="relative flex items-center gap-4 py-4 text-[19px] leading-[1.4] font-bold tracking-[-0.015em] before:size-2.75 before:flex-none before:bg-yellow after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-ink/18" data-rise>{credential}</li>
+      ))}
     </ul>
-    <p data-rise>Your subcontract sets the standard we work to, during installation and after it. Our warranty terms are set according to your contract conditions and the requirements of each project, so coverage on our scope aligns with the rest of your subcontract. When an item on our installation needs attention, we address it directly with your project team under those terms.</p>
-    <div class="about-actions" data-rise>
+    <p class={copy} data-rise>Your subcontract sets the standard we work to, during installation and after it. Our warranty terms are set according to your contract conditions and the requirements of each project, so coverage on our scope aligns with the rest of your subcontract. When an item on our installation needs attention, we address it directly with your project team under those terms.</p>
+    <div class="flex flex-wrap gap-4.5 max-[441px]:flex-col max-[441px]:items-stretch" data-rise>
       <Button href="#about" variant="dark">About Us</Button>
       <Button href="#contact">Get a Free Quote</Button>
     </div>
   </div>
-  <div class="about-end"><p data-rise id="about-end">This is how we stand behind <b>the work we put on your building.</b></p></div>
+  <div class:list={[cell, 'pointer-events-none sticky top-0 row-[1/3] grid h-lvh content-start px-(--gutter) pt-[69svh] motion-reduce:relative motion-reduce:z-3 motion-reduce:row-start-3 motion-reduce:h-auto motion-reduce:bg-[#fefefe] motion-reduce:py-(--section)']}><p class="mx-auto max-w-[21em] text-center text-[clamp(28px,2.8vw,42px)] leading-tight font-medium tracking-[-0.035em] text-balance" data-rise id="about-end">This is how we stand behind <b class="font-medium text-blue">the work we put on your building.</b></p></div>
 </section>
 
 <script>

@@ -1,5 +1,6 @@
 ---
 import Button from '../Button.astro';
+import FollowCircle from '../FollowCircle.astro';
 import contactPlate from '../../assets/img/contact/plate.webp';
 import contactRope from '../../assets/img/contact/rope.webp';
 import { email } from '../../data/site';
@@ -12,16 +13,19 @@ const services = [
   { name: 'Architectural Metal Finishes', short: 'Metal Finishes' },
   { name: 'Coping & Flashing Installation', short: 'Coping & Flashing' },
 ];
+
+const label = 'block text-[12px] leading-normal font-semibold tracking-[0.1em] text-white/66 uppercase transition-[color] duration-(--soft) ease-luxe group-focus-within:text-yellow';
+const line = 'form-line block w-full py-2 text-[18px] leading-normal text-white outline-none [color-scheme:dark]';
 ---
 
-<section class="scope" id="contact">
-  <div class="more-cursor" id="swing-cursor" aria-hidden="true"><span>Give it <br>a swing</span></div>
-  <div class="contact-text">
-    <h2 data-letters>Let’s Plan <br>Your Next <br>Build</h2>
-    <p>Tell us about your project and we’ll help you scope the next steps.</p>
+<section class="scope relative isolate z-5 grid scroll-mt-[calc(-1*var(--header))] grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)_minmax(0,1.12fr)] gap-x-[clamp(20px,2.4vw,48px)] overflow-x-clip bg-carbon px-[clamp(36px,5vw,96px)] pb-(--below) text-white max-xl:min-h-0 max-xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] max-xl:px-(--gutter) max-sm:gap-x-2 xl:min-h-[calc(max(100svh,780px)+var(--below))]" id="contact">
+  <FollowCircle id="swing-cursor">Give it <br>a swing</FollowCircle>
+  <div class="contact-text pointer-events-none relative z-1 self-center pt-[calc(var(--header)+40px)] pb-18 before:mb-9.5 before:block before:h-1.5 before:w-26 before:origin-[0_50%] before:bg-yellow before:transition-transform before:duration-1200 before:ease-luxe max-xl:pb-5 max-sm:before:mb-6 max-sm:before:h-1.25 max-sm:before:w-18">
+    <h2 class="leading-[1.08] whitespace-nowrap" data-letters>Let’s Plan <br>Your Next <br>Build</h2>
+    <p class="mt-8.5 max-w-[19em] text-[clamp(18px,1.45vw,22px)] leading-[1.55] text-white/70 max-sm:mt-5.5 max-sm:text-[17px]">Tell us about your project and we’ll help you scope the next steps.</p>
   </div>
   {/* The rope and the plate are separate pictures, so each one swings from its own point */}
-  <div class="contact-stage" id="contact-stage" aria-hidden="true">
+  <div class="contact-stage relative min-h-[calc(var(--drop)+var(--w)*1.5)] max-xl:min-h-[calc(var(--drop)+var(--w)*1.62)]" id="contact-stage" aria-hidden="true">
     <div class="shaft" id="shaft"><div class="lower"><div class="hang" id="hang">
       <div class="plate" id="plate"><img src={contactPlate.src} width="600" height="790" alt="" draggable="false"></div>
       <img class="rope" src={contactRope.src} width="32" height="2300" alt="" draggable="false">
@@ -29,22 +33,22 @@ const services = [
     <span class="floor" id="floor"></span>
   </div>
   {/* There is no server yet: scripts/home/contact.js opens the visitor's email app with the message written */}
-  <form class="contact-form" id="contact-form" data-to={email}>
-    <p class="form-title">Send us your plans</p>
-    <div class="field half"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-    <div class="field half"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-    <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-    <fieldset class="field">
-      <legend>Service needed</legend>
-      <div class="chips">
+  <form class="contact-form relative z-1 grid grid-cols-2 gap-x-6 gap-y-7.5 self-center pt-[calc(var(--header)+40px)] pb-18 max-xl:col-span-full max-xl:pt-11 max-xl:pb-23 max-sm:gap-x-4.5 max-sm:gap-y-6.5" id="contact-form" data-to={email}>
+    <p class="col-span-full text-[20px] leading-[1.4] text-white/86">Send us your plans</p>
+    <div class="group max-[401px]:col-span-full"><label class={label} for="f-name">Name</label><input class:list={[line, 'h-12']} id="f-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="group max-[401px]:col-span-full"><label class={label} for="f-email">Email</label><input class:list={[line, 'h-12']} id="f-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="group col-span-full"><label class={label} for="f-phone">Phone</label><input class:list={[line, 'h-12']} id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+    <fieldset class="group col-span-full">
+      <legend class={label}>Service needed</legend>
+      <div class="mt-3 flex flex-wrap gap-2.5">
         {services.map(({ name, short }) => (
-          <label class="chip"><input type="checkbox" name="service" value={name}><span>{short}</span></label>
+          <label class="group/chip relative cursor-pointer"><input class="peer absolute inset-0 size-full cursor-pointer opacity-0" type="checkbox" name="service" value={name}><span class="block px-4 py-2.5 text-[15px] leading-6 font-medium shadow-[inset_0_0_0_1px_rgb(255_255_255/0.32)] transition-[background-color,color,box-shadow] duration-(--soft) ease-luxe group-hover/chip:shadow-[inset_0_0_0_1px_#fff] peer-checked:bg-yellow peer-checked:text-ink peer-checked:shadow-[inset_0_0_0_1px_var(--color-yellow)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-yellow">{short}</span></label>
         ))}
       </div>
     </fieldset>
-    <div class="field"><label for="f-details">Project details</label><textarea id="f-details" name="details" rows="3" required></textarea></div>
-    <Button type="submit">Send Your Project Scope</Button>
-    <p class="form-note" id="form-note" role="status"></p>
+    <div class="group col-span-full"><label class={label} for="f-details">Project details</label><textarea class:list={[line, 'h-12 resize-y']} id="f-details" name="details" rows="3" required></textarea></div>
+    <div class="col-span-full"><Button type="submit" size="wide">Send Your Project Scope</Button></div>
+    <p class="col-span-full -mt-2.5 text-[14px] leading-[1.6] text-white/72 empty:hidden" id="form-note" role="status"></p>
   </form>
 </section>
 

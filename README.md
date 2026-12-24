@@ -44,11 +44,15 @@ npm run preview  # muestra lo compilado
 | --- | --- |
 | `pages/` | Una página por archivo. |
 | `layouts/Layout.astro` | Base de todas las páginas: ya incluye el header y el footer. |
-| `components/` | Piezas reutilizables: `Header`, `Footer`, `Button` y `Arrow`. |
+| `components/` | Piezas reutilizables: `Header`, `Footer`, `Button`, `Arrow` y `FollowCircle`. |
 | `components/home/` | Las secciones del Home. |
 | `data/site.ts` | Teléfono, correo y enlaces que comparten el header y el footer. |
-| `styles/`, `scripts/` | CSS y animaciones, un archivo por componente o sección. |
+| `styles/global.css` | Configuración de Tailwind: colores, letra, tamaños y transiciones del diseño. |
+| `styles/` (los demás) | Solo lo que no se lee bien en clases: animaciones guiadas por el scroll, máscaras y degradados compuestos. |
+| `scripts/` | Animaciones e interacción, un archivo por componente o sección. |
 | `assets/img/` | Imágenes del sitio. |
+
+Los estilos usan [Tailwind](https://tailwindcss.com) en las clases de cada componente. Los colores y medidas propios están en `styles/global.css`: `bg-yellow`, `text-ink`, `px-(--gutter)`, `duration-(--slow)`, `ease-luxe`. Los puntos de cambio son `sm` (641 px), `nav` (961), `lg` (1025) y `xl` (1180); `max-sm` llega hasta 640.
 
 Una página nueva usa el mismo header y footer así; `current` marca en amarillo su lugar en el menú (`home`, `services`, `about` o `contact`):
 

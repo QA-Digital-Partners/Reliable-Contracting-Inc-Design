@@ -13,11 +13,11 @@ export const splitLetters = (heading, rise, step = 20, easing = 'cubic-bezier(0,
     const parts = text.data.split(/(\s+)/).filter(Boolean).map(part => {
       if (!part.trim()) return ' ';
       const w = document.createElement('span');
-      w.className = 'word';
+      w.className = 'word inline-block whitespace-nowrap';
       w.setAttribute('aria-hidden', 'true');
       for (const letter of part) {
         const c = document.createElement('span');
-        c.className = 'char';
+        c.className = 'char inline-block';
         c.textContent = letter;
         w.append(c);
       }

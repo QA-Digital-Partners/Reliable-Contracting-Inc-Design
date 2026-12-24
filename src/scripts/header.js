@@ -77,7 +77,7 @@ nav.addEventListener('click', e => {
 wide.addEventListener('change', () => openMenu(false));
 
 // The photo follows the service being pointed at
-const photos = document.querySelectorAll('.drop-photos img');
+const photos = document.querySelectorAll('#services-photos img');
 for (const a of document.querySelectorAll('[data-photo]')) {
   const show = () => photos.forEach((p, i) => p.classList.toggle('on', i === +a.dataset.photo));
   a.addEventListener('pointerenter', show);

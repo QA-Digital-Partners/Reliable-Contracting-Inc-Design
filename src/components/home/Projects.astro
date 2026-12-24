@@ -16,22 +16,26 @@ const projects = [
   { name: 'Corrugated Metal Facility', photo: project5, alt: 'Long corrugated metal building with a dark panel entry' },
   { name: 'Metal Panel Entry Canopy', photo: project6, alt: 'White metal panel entry canopy beside dark perforated panels' },
 ];
+
+const label = 'flex items-center justify-end gap-1.5 [grid-area:1/1] transition-transform duration-(--soft) ease-luxe max-[601px]:justify-start';
 ---
 
-<section class="projects" id="projects">
-  <div class="projects-head">
-    <h2 data-letters><span>Featured</span> <b>Projects</b></h2>
+{/* Uppercase title over a staggered grid of horizontal and vertical photos */}
+<section class="projects relative z-3 mt-[-9svh] bg-light px-(--edge) pt-[clamp(52px,6vw,92px)] pb-[clamp(90px,10vw,160px)] [--edge:clamp(16px,1.8vw,32px)] motion-reduce:mt-0 max-[601px]:[--edge:var(--gutter)]" id="projects">
+  <div class="mb-[clamp(48px,6vw,96px)]">
+    <h2 class="leading-[0.98] tracking-[-0.045em] uppercase" data-letters><span class="block whitespace-nowrap">Featured</span> <b class="ml-[1.95em] block whitespace-nowrap max-[601px]:ml-0">Projects</b></h2>
   </div>
   {/* Each project will have its own page: point these links and the button to them once they exist */}
-  <ul class="projects-grid" id="projects-grid">
+  <ul class="projects-grid grid grid-cols-2 items-start gap-x-[clamp(12px,1.15vw,20px)] gap-y-[clamp(56px,7.8vw,130px)] max-[601px]:grid-cols-1 max-[601px]:gap-y-11.5" id="projects-grid">
     {projects.map(({ name, photo, alt }, i) => (
-      <li id={`project-${i + 1}`}><a class="project" href={`#project-${i + 1}`}>
-        <span class="project-photo"><img src={photo.src} width={photo.width} height={photo.height} loading="lazy" alt={alt}></span>
-        <span class="project-line"><span class="project-name"><span>(0{i + 1})</span> {name}</span><span class="project-side"><span>Concept example</span><span>View project <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
+      <li class:list={['scroll-mt-5', i % 3 === 2 && 'w-[83%]', i === 5 && 'justify-self-end']} id={`project-${i + 1}`}><a class="project group block text-ink" href={`#project-${i + 1}`}>
+        <span class="project-photo relative block overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:bg-carbon after:opacity-0 after:transition-opacity after:duration-2000 after:ease-luxe"><img class="h-auto w-full transition-transform duration-1800 ease-settle group-point:[transform:scale(1.035)]" src={photo.src} width={photo.width} height={photo.height} loading="lazy" alt={alt}></span>
+        {/* The label on the right rolls up to "View project" */}
+        <span class="project-line mt-3.5 flex justify-between gap-4 text-[14px] leading-5 font-semibold tracking-[-0.005em] uppercase max-[861px]:gap-3 max-[861px]:text-[13px] max-[601px]:flex-col max-[601px]:gap-0.5"><span class="flex gap-5.5 max-[861px]:gap-3"><span class="flex-none">(0{i + 1})</span> {name}</span><span class="grid h-5 flex-none overflow-hidden text-right font-medium text-muted max-[601px]:ml-9.5 max-[601px]:justify-start"><span class:list={[label, 'group-point:-translate-y-full']}>Concept example</span><span class:list={[label, 'translate-y-full font-bold text-blue group-point:translate-y-0']}>View project <svg class="size-3.5 fill-none stroke-current stroke-[2.6]" aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
       </a></li>
     ))}
   </ul>
-  <div class="projects-more"><Button href="#projects" variant="dark">View All Projects</Button></div>
+  <div class="projects-more mt-[clamp(56px,6vw,96px)] flex justify-center"><Button href="#projects" variant="dark">View All Projects</Button></div>
 </section>
 
 <script>

@@ -1,0 +1,8 @@
+---
+// A yellow circle that follows the mouse (trail, in scripts/motion.js). It only exists where there is a mouse
+interface Props {
+  id: string;
+}
+---
+
+<div class="group pointer-events-none fixed top-0 left-0 z-5 hidden mouse:block" id={Astro.props.id} aria-hidden="true"><span class="-mt-13.5 -ml-13.5 grid size-27 scale-0 place-items-center rounded-full bg-yellow text-center text-[14px] leading-tight font-bold text-ink transition-transform duration-(--soft) ease-luxe group-[.on]:scale-100 group-[.on.held]:scale-[0.72]"><slot /></span></div>

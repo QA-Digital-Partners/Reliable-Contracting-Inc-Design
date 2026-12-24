@@ -1,52 +1,9 @@
-/* Services: heading and intro on their own, then one screen-sized card per service.
-   A card sticks under the header while the next one slides over it and pushes it back. */
-.services { padding-bottom: clamp(84px, 11vw, 176px); background: var(--cement); }
-.services-intro { max-width: 1120px; margin-inline: auto; padding: clamp(84px, 12vw, 180px) var(--gutter) clamp(72px, 9vw, 130px); }
-.services-intro h2 b { display: inline-block; }
-.services-intro p { max-width: 620px; margin: clamp(32px, 4vw, 60px) 0 0 auto; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.65; letter-spacing: -0.01em; }
-.cards { --edge: 16px; padding-inline: var(--edge); }
-.stop { display: block; scroll-margin-top: var(--edge); }
-.hold { height: 42vh; }
-.card { position: sticky; top: calc(var(--header) + var(--edge)); }
-.card-inner {
-  position: relative; isolation: isolate; overflow: hidden;
-  display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; gap: 40px; align-items: end;
-  min-height: max(560px, calc(100vh - var(--header) - 2 * var(--edge))); padding: clamp(36px, 4vw, 60px);
-  background: radial-gradient(90% 90% at 12% 105%, #20258f, var(--blue-deep) 38%, transparent 74%) var(--carbon); color: #fff;
-  transform: scale(calc(1 - 0.06 * var(--covered, 0))); transform-origin: 50% 0;
-}
-.card-inner::after { content: ""; position: absolute; z-index: 3; inset: 0; background: var(--carbon); opacity: calc(0.6 * var(--covered, 0)); pointer-events: none; }
-/* The photo keeps to the right so it is never enlarged past its own size, and melts into the dark side */
-.card-photo { position: absolute; z-index: -1; inset: 0 0 0 36%; }
-.card-photo img { width: 100%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.3) 20%, #000 56%); mask: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.3) 20%, #000 56%); }
-.card-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(8 9 11 / 0.7), transparent 46%); -webkit-mask: linear-gradient(90deg, transparent, #000 50%); mask: linear-gradient(90deg, transparent, #000 50%); }
-/* A landscape photo fills the card, darkened only behind the text */
-.card-photo.full { inset: 0; }
-.card-photo.full img, .card-photo.full::after { -webkit-mask: none; mask: none; }
-.card-photo.full::after { background: linear-gradient(90deg, rgb(8 9 11 / 0.88), rgb(8 9 11 / 0.7) 34%, transparent 70%), linear-gradient(78deg, rgb(8 9 11 / 0.72) 30%, transparent 62%), linear-gradient(0deg, rgb(14 17 58 / 0.78), transparent 46%); }
-.card-photo.full.holes::after { background: linear-gradient(90deg, rgb(8 9 11 / 0.92), rgb(8 9 11 / 0.82) 36%, transparent 72%), linear-gradient(78deg, rgb(8 9 11 / 0.72) 30%, transparent 62%), linear-gradient(0deg, rgb(14 17 58 / 0.78), transparent 46%); }
-@media (max-width: 860px) { .card-photo.full.full::after { background: linear-gradient(0deg, rgb(8 9 11 / 0.94) 24%, rgb(8 9 11 / 0.8) 56%, transparent 82%), linear-gradient(180deg, rgb(8 9 11 / 0.8), transparent 42%); } }
-.card h3 { grid-column: 1 / -1; max-width: 10em; margin: 0; align-self: start; font-size: clamp(32px, 4.5vw, 66px); font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; word-spacing: 0.04em; text-wrap: balance; }
-.card-text { display: flex; max-width: 940px; }
-.card-text > div { flex: 1 1 0; max-width: 500px; padding-right: 34px; }
-.card-text > div + div { padding-left: 34px; border-left: 1px solid rgb(255 255 255 / 0.28); }
-.card-text svg { display: block; width: 52px; height: 52px; margin-bottom: 26px; fill: none; stroke: var(--yellow); stroke-width: 1.6; stroke-linecap: round; overflow: visible; }
-.card-text p { margin: 0; font-size: 16px; line-height: 1.6; }
-.card-text strong { font-weight: 700; }
-/* The link covers the whole card; only its glass button is drawn */
-.card a { text-decoration: none; outline: none; }
-.card a::after { content: ""; position: absolute; inset: 0; }
-/* Same hover as .button: the solid square behind the arrow grows until it fills the button */
-.glass { position: relative; z-index: 1; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 330px; min-height: 78px; padding: 16px 16px 16px 22px; background: rgb(8 9 11 / 0.46); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); font-weight: 600; line-height: 1.4; transition: color var(--soft) var(--ease); }
-.glass::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--yellow); clip-path: inset(calc(50% - 23px) 16px calc(50% - 23px) calc(100% - 62px)); transition: clip-path var(--slow) var(--ease); }
-.glass .icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; overflow: hidden; color: var(--ink); }
-.glass .icon svg { grid-area: 1 / 1; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; transition: transform var(--slow) var(--ease); }
-.glass .icon svg + svg { transform: translate(-40px, 40px); }
-.glass:hover, .card a:focus-visible .glass { color: var(--ink); }
-.glass:hover::before, .card a:focus-visible .glass::before { clip-path: inset(0); }
-.glass:hover .icon svg, .card a:focus-visible .icon svg { transform: translate(40px, -40px); }
-.glass:hover .icon svg + svg, .card a:focus-visible .icon svg + svg { transform: none; }
-.card a:focus-visible .glass { outline: 3px solid #fff; outline-offset: 3px; }
+/* What Tailwind classes can't say clearly: the shade over the photos and how each card arrives. The rest is in Services.astro */
+
+/* The photo is darkened only behind the text */
+.card-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 9 11 / 0.88), rgb(8 9 11 / 0.7) 34%, transparent 70%), linear-gradient(78deg, rgb(8 9 11 / 0.72) 30%, transparent 62%), linear-gradient(0deg, rgb(14 17 58 / 0.78), transparent 46%); }
+.card-photo.holes::after { background: linear-gradient(90deg, rgb(8 9 11 / 0.92), rgb(8 9 11 / 0.82) 36%, transparent 72%), linear-gradient(78deg, rgb(8 9 11 / 0.72) 30%, transparent 62%), linear-gradient(0deg, rgb(14 17 58 / 0.78), transparent 46%); }
+@media (max-width: 860px) { .card-photo:is(.slats, .holes)::after { background: linear-gradient(0deg, rgb(8 9 11 / 0.94) 24%, rgb(8 9 11 / 0.8) 56%, transparent 82%), linear-gradient(180deg, rgb(8 9 11 / 0.8), transparent 42%); } }
 
 /* Arrival: the photo is put together like the metal it shows (panel strips or punched holes),
    then the drawings trace themselves and the text comes up. scripts/home/services.js adds .moving, .in and .read */
@@ -72,28 +29,5 @@
   .cards.follow .glass { cursor: pointer; }
 }
 
-@media (max-width: 1100px) {
-  .card-text svg { width: 44px; height: 44px; margin-bottom: 18px; }
-  .card-text > div { padding-right: 22px; }
-  .card-text > div + div { padding-left: 22px; }
-  .glass { width: 290px; padding-left: 18px; gap: 16px; }
-}
-@media (max-width: 860px) {
-  .cards { --edge: 10px; }
-  .card-inner { grid-template: auto 1fr auto / minmax(0, 1fr); gap: 22px; padding: 26px 22px 22px; }
-  .card-photo { inset: 0; }
-  .card-photo img, .card-photo::after { -webkit-mask: none; mask: none; }
-  .card-photo::after { background: linear-gradient(0deg, rgb(8 9 11 / 0.94) 24%, rgb(8 9 11 / 0.8) 56%, transparent 82%), linear-gradient(180deg, rgb(8 9 11 / 0.8), transparent 38%); }
-  .card-text p { font-size: 15px; line-height: 1.55; }
-}
-@media (max-width: 600px) {
-  .card-text { flex-direction: column; gap: 12px; }
-  .glass { width: 100%; }
-  .card-text > div { max-width: none; padding: 0; }
-  .card-text > div + div { padding: 12px 0 0; border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.28); }
-  .card-text > div + div svg { display: none; }
-  .card-text svg { width: 38px; height: 38px; margin-bottom: 12px; }
-}
-@media (max-width: 359px) { .card h3 { font-size: 27px; } }
 /* Too short to show a whole card at once: let the cards scroll normally */
 @media (max-height: 640px), (max-width: 600px) and (max-height: 720px) { .card { position: static; } .hold { height: 16px; } }

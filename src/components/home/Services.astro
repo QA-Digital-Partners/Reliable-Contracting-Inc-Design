@@ -1,5 +1,6 @@
 ---
 import Arrow from '../Arrow.astro';
+import FollowCircle from '../FollowCircle.astro';
 import card1 from '../../assets/img/services/card-1.jpg';
 import card2 from '../../assets/img/services/card-2.jpg';
 import card3 from '../../assets/img/services/card-3.jpg';
@@ -76,31 +77,54 @@ const cards = [
 ];
 ---
 
-<section class="services" id="services">
-  <div class="services-intro">
-    <h2 data-letters>The Full Architectural Metal Scope, <b>One Subcontractor</b></h2>
-    <p data-words>Wall panels, perforated panels, sheet metal, finishes, coping and flashing: you can award each of these envelope packages under a single subcontract and coordinate one specialty trade.</p>
+{/* Heading and intro on their own, then one screen-sized card per service */}
+<section class="bg-cement pb-[clamp(84px,11vw,176px)]" id="services">
+  <div class="mx-auto max-w-[1120px] px-(--gutter) pt-[clamp(84px,12vw,180px)] pb-[clamp(72px,9vw,130px)]">
+    <h2 data-letters>The Full Architectural Metal Scope, <b class="inline-block">One Subcontractor</b></h2>
+    <p class="mt-[clamp(32px,4vw,60px)] ml-auto max-w-[620px] text-[clamp(18px,1.55vw,22px)] leading-[1.65] tracking-[-0.01em]" data-words>Wall panels, perforated panels, sheet metal, finishes, coping and flashing: you can award each of these envelope packages under a single subcontract and coordinate one specialty trade.</p>
   </div>
   {/* Each card holds still while the next one slides over it. Links: point them to each service's page once it exists */}
-  <div class="cards" id="cards">
+  <div class="cards px-(--edge) [--edge:16px] max-[861px]:[--edge:10px]" id="cards">
     {cards.map(card => (
       <Fragment>
-        <span class="stop" id={card.id}></span>
-        <article class="card"><div class="card-inner">
-          <div class:list={['card-photo', 'full', card.arrival]}><img src={card.photo.src} alt={card.alt} style={`object-position: ${card.position}`}></div>
-          <h3 data-letters set:html={card.title} />
-          <div class="card-text">
+        <span class="block scroll-mt-(--edge)" id={card.id}></span>
+        <article class="card sticky top-[calc(var(--header)+var(--edge))]"><div
+          class:list={[
+            'relative isolate grid min-h-[max(560px,calc(100vh-var(--header)-2*var(--edge)))] grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr] items-end gap-10 overflow-hidden p-[clamp(36px,4vw,60px)] text-white',
+            'max-[861px]:grid-cols-1 max-[861px]:grid-rows-[auto_1fr_auto] max-[861px]:gap-5.5 max-[861px]:px-5.5 max-[861px]:pt-6.5 max-[861px]:pb-5.5',
+            'bg-carbon bg-[radial-gradient(90%_90%_at_12%_105%,#20258f,var(--color-blue-deep)_38%,transparent_74%)]',
+            // --covered goes from 0 to 1 while the next card slides over this one: it steps back and dims
+            'origin-top [transform:scale(calc(1_-_0.06_*_var(--covered,0)))] after:pointer-events-none after:absolute after:inset-0 after:z-3 after:bg-carbon after:opacity-[calc(0.6*var(--covered,0))]',
+          ]}
+        >
+          <div class:list={['card-photo absolute inset-0 -z-1', card.arrival]}><img class="size-full object-cover" src={card.photo.src} alt={card.alt} style={`object-position: ${card.position}`}></div>
+          <h3 class="col-span-full max-w-[10em] self-start text-[clamp(32px,4.5vw,66px)] leading-[1.1] font-medium tracking-[-0.04em] text-balance [word-spacing:0.04em] max-[360px]:text-[27px]" data-letters set:html={card.title} />
+          <div class="card-text flex max-w-[940px] max-[601px]:flex-col max-[601px]:gap-3">
             {card.text.map(({ drawing, html }) => (
-              <div><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d={drawing}/></svg><p set:html={html} /></div>
+              <div class="group max-w-[500px] flex-[1_1_0px] pr-8.5 not-first:border-l not-first:border-white/28 not-first:pl-8.5 max-[1101px]:pr-5.5 max-[1101px]:not-first:pl-5.5 max-[601px]:max-w-none max-[601px]:p-0 max-[601px]:not-first:border-t max-[601px]:not-first:border-l-0 max-[601px]:not-first:px-0 max-[601px]:not-first:pt-3">
+                <svg class="mb-6.5 size-13 overflow-visible fill-none stroke-yellow stroke-[1.6] [stroke-linecap:round] max-[1101px]:mb-4.5 max-[1101px]:size-11 max-[601px]:mb-3 max-[601px]:size-9.5 max-[601px]:group-not-first:hidden" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d={drawing}/></svg>
+                <p class="text-[16px] leading-[1.6] max-[861px]:text-[15px] max-[861px]:leading-[1.55]" set:html={html} />
+              </div>
             ))}
           </div>
-          <a href={`#${card.id}`}><span class="glass">Learn More About {card.name}<Arrow /></span></a>
+          {/* The link covers the whole card; only its glass button is drawn */}
+          <a
+            class="group outline-none after:absolute after:inset-0"
+            href={`#${card.id}`}
+          ><span
+            class:list={[
+              'glass relative z-1 isolate flex min-h-19.5 w-[330px] items-center justify-between gap-6 bg-carbon/46 py-4 pr-4 pl-5.5 leading-[1.4] font-semibold shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] backdrop-blur-[22px] backdrop-saturate-140 max-[1101px]:w-[290px] max-[1101px]:gap-4 max-[1101px]:pl-4.5 max-[601px]:w-full',
+              // Same hover as Button: the solid square behind the arrow grows until it fills the button
+              'transition-[color] duration-(--soft) ease-luxe before:absolute before:inset-0 before:-z-1 before:bg-yellow before:transition-[clip-path] before:duration-(--slow) before:ease-luxe before:[clip-path:inset(calc(50%_-_23px)_16px_calc(50%_-_23px)_calc(100%_-_62px))]',
+              'hover:text-ink hover:[--go:1] hover:before:[clip-path:inset(0)] group-focus-visible:text-ink group-focus-visible:outline-3 group-focus-visible:outline-offset-3 group-focus-visible:outline-white group-focus-visible:[--go:1] group-focus-visible:before:[clip-path:inset(0)]',
+            ]}
+          >Learn More About {card.name}<Arrow class="size-11.5 place-items-center text-ink" /></span></a>
         </div></article>
-        <div class="hold"></div>
+        <div class="hold h-[42vh]"></div>
       </Fragment>
     ))}
   </div>
-  <div class="more-cursor" id="more-cursor" aria-hidden="true"><span>More info</span></div>
+  <FollowCircle id="more-cursor">More info</FollowCircle>
 </section>
 
 <script>
