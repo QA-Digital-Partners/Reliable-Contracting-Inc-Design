@@ -1,0 +1,11 @@
+---
+// The icon is drawn twice: on hover the first one leaves and the second takes its place.
+// The symbols are in layouts/Layout.astro
+interface Props {
+  icon?: 'arrow' | 'phone';
+}
+
+const { icon = 'arrow' } = Astro.props;
+---
+
+<span class="icon"><svg aria-hidden="true"><use href={`#i-${icon}`}/></svg><svg aria-hidden="true"><use href={`#i-${icon}`}/></svg></span>

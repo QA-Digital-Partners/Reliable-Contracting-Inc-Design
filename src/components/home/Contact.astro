@@ -1,0 +1,53 @@
+---
+import Button from '../Button.astro';
+import contactPlate from '../../assets/img/contact/plate.webp';
+import contactRope from '../../assets/img/contact/rope.webp';
+import { email } from '../../data/site';
+import '../../styles/home/contact.css';
+
+const services = [
+  { name: 'Architectural Metal Panel Installation', short: 'Metal Panels' },
+  { name: 'Perforated Metal Panel Installation', short: 'Perforated Panels' },
+  { name: 'Architectural Sheet Metal Systems', short: 'Sheet Metal' },
+  { name: 'Architectural Metal Finishes', short: 'Metal Finishes' },
+  { name: 'Coping & Flashing Installation', short: 'Coping & Flashing' },
+];
+---
+
+<section class="scope" id="contact">
+  <div class="more-cursor" id="swing-cursor" aria-hidden="true"><span>Give it <br>a swing</span></div>
+  <div class="contact-text">
+    <h2 data-letters>Let’s Plan <br>Your Next <br>Build</h2>
+    <p>Tell us about your project and we’ll help you scope the next steps.</p>
+  </div>
+  {/* The rope and the plate are separate pictures, so each one swings from its own point */}
+  <div class="contact-stage" id="contact-stage" aria-hidden="true">
+    <div class="shaft" id="shaft"><div class="lower"><div class="hang" id="hang">
+      <div class="plate" id="plate"><img src={contactPlate.src} width="600" height="790" alt="" draggable="false"></div>
+      <img class="rope" src={contactRope.src} width="32" height="2300" alt="" draggable="false">
+    </div></div></div>
+    <span class="floor" id="floor"></span>
+  </div>
+  {/* There is no server yet: scripts/home/contact.js opens the visitor's email app with the message written */}
+  <form class="contact-form" id="contact-form" data-to={email}>
+    <p class="form-title">Send us your plans</p>
+    <div class="field half"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="field half"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+    <fieldset class="field">
+      <legend>Service needed</legend>
+      <div class="chips">
+        {services.map(({ name, short }) => (
+          <label class="chip"><input type="checkbox" name="service" value={name}><span>{short}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="field"><label for="f-details">Project details</label><textarea id="f-details" name="details" rows="3" required></textarea></div>
+    <Button type="submit">Send Your Project Scope</Button>
+    <p class="form-note" id="form-note" role="status"></p>
+  </form>
+</section>
+
+<script>
+  import '../../scripts/home/contact.js';
+</script>

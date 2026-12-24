@@ -1,0 +1,64 @@
+---
+import Arrow from './Arrow.astro';
+import Button from './Button.astro';
+import logo from '../assets/img/logo.png';
+import panels from '../assets/img/services/1.jpg';
+import perforated from '../assets/img/services/2.jpg';
+import sheetMetal from '../assets/img/services/3.jpg';
+import { company, links, phone, phoneLink, services } from '../data/site';
+import '../styles/header.css';
+
+// The yellow block of the menu rests on the current page
+export interface Props {
+  current?: 'home' | 'services' | 'about' | 'contact';
+}
+
+const { current } = Astro.props;
+const mark = (page: Props['current']) => (page === current ? 'page' : undefined);
+
+const menu = [
+  { ...services.panels, text: 'Seams, reveals and trims aligned to the drawings.', photo: panels },
+  { ...services.perforated, text: 'Hole patterns kept in line across adjoining panels.', photo: perforated },
+  { ...services.sheetMetal, text: 'Trims and transitions where panels meet roofs and openings.', photo: sheetMetal },
+];
+---
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href={links.home}><img src={logo.src} alt={company}></a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul class="bar" id="bar">
+        <li class="marker" id="marker" aria-hidden="true"></li>
+        <li><a class="top" href={links.home} aria-current={mark('home')}><span>Home</span></a></li>
+        <li class="has-drop" id="services-item">
+          <button class="top" id="services-toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-current={mark('services')}><span>Services</span><svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+          <div class="drop" id="services-menu">
+            <div class="drop-panel">
+              <ul class="drop-list">
+                {menu.map(({ name, href, text }, i) => (
+                  <li><a href={href} data-photo={i}>
+                    <span><strong>{name}</strong><small>{text}</small></span>
+                    <Arrow />
+                  </a></li>
+                ))}
+              </ul>
+              <div class="drop-photos" aria-hidden="true">
+                {menu.map(({ photo }, i) => <img src={photo.src} alt="" class={i === 0 ? 'on' : undefined}>)}
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a class="top" href={links.about} aria-current={mark('about')}><span>About</span></a></li>
+        <li><a class="top" href={links.contact} aria-current={mark('contact')}><span>Contact</span></a></li>
+      </ul>
+    </nav>
+
+    <Button href={phoneLink} variant="secondary" icon="phone">Call {phone}</Button>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<script>
+  import '../scripts/header.js';
+</script>

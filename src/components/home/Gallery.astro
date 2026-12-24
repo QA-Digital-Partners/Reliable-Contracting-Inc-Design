@@ -1,0 +1,54 @@
+---
+import Button from '../Button.astro';
+import gallery1 from '../../assets/img/gallery/1.jpg';
+import hero2 from '../../assets/img/hero/2.jpg';
+import hero3 from '../../assets/img/hero/3.jpg';
+import hero6 from '../../assets/img/hero/6.jpg';
+import servicesCard1 from '../../assets/img/services/card-1.jpg';
+import servicesCard2 from '../../assets/img/services/card-2.jpg';
+import servicesCard3 from '../../assets/img/services/card-3.jpg';
+import servicesCard4 from '../../assets/img/services/card-4.jpg';
+import servicesCard5 from '../../assets/img/services/card-5.jpg';
+import welcome from '../../assets/img/welcome.jpg';
+import '../../styles/home/gallery.css';
+
+// One list per column
+const columns = [
+  [
+    { photo: hero3, alt: 'Perforated metal screen wrapping the corner of a commercial building' },
+    { photo: servicesCard5, alt: 'Two installers on a lift fitting metal trim above a window' },
+    { photo: welcome, alt: 'Commercial building entrance clad in dark metal panels and light standing seam' },
+  ],
+  [
+    { photo: servicesCard3, alt: 'Metal coping and flashing along the edge of a flat roof' },
+    { photo: hero2, alt: 'Installer in a harness fastening a metal wall panel' },
+    { photo: servicesCard1, alt: 'Long commercial building clad in flat metal wall panels' },
+    { photo: servicesCard4, alt: 'Brushed metal canopy and dark wall panels at a building entrance' },
+  ],
+  [
+    { photo: hero6, alt: 'Corner of a building clad in dark corrugated metal panels' },
+    { photo: servicesCard2, alt: 'Perforated metal panels along the side of a parking structure' },
+    { photo: gallery1, alt: 'Lit entrance of a metal-clad commercial building at dusk' },
+  ],
+];
+---
+
+<section class="gallery" id="gallery">
+  <div class="gallery-room" id="gallery-room">
+    <h2>Project <b>Gallery</b></h2>
+    <div class="gallery-grid" id="gallery-grid">
+      {columns.map(photos => (
+        <ul>
+          {photos.map(({ photo, alt }) => <li><img src={photo.src} width={photo.width} height={photo.height} loading="lazy" alt={alt}></li>)}
+        </ul>
+      ))}
+    </div>
+    <div class="gallery-more">
+      <Button href="#gallery">View All Gallery</Button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/home/gallery.js';
+</script>

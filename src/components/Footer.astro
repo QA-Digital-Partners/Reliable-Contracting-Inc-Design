@@ -1,0 +1,60 @@
+---
+import background from '../assets/img/footer/bg.jpg';
+import logo from '../assets/img/footer/logo.webp';
+import qa from '../assets/img/footer/qa.svg';
+import { company, email, links, phone, phoneLink, services } from '../data/site';
+import '../styles/footer.css';
+
+const pages = [
+  { name: 'Home', href: links.home },
+  { name: 'About', href: links.about },
+  { name: 'Services', href: links.services },
+  { name: 'Projects', href: links.projects },
+  { name: 'Gallery', href: links.gallery },
+  { name: 'Contact', href: links.contact },
+];
+---
+
+{/* The footer stays on screen while the phrase leaves and the three columns write themselves in (scripts/footer.js) */}
+<footer class="end" id="end">
+  <div class="end-stage" id="end-stage">
+    <div class="end-photo" aria-hidden="true"><img src={background.src} width={background.width} height={background.height} alt=""></div>
+    <div class="seams" id="seams" aria-hidden="true"></div>
+    <p class="phrase" id="phrase"><span>Your Vision.</span> <span>Our Metal.</span></p>
+    <div class="end-window"><div class="end-info" id="end-info">
+      <div class="end-columns">
+        <div class="end-column reach">
+          <h3>Contact</h3>
+          <a class="big" href={phoneLink}><span data-type>{phone}</span></a>
+          <a class="mail" href={`mailto:${email}`}><span data-type>{email}</span></a>
+          <p data-type>Proudly serving Maryland, Virginia, Pennsylvania, and Washington, DC</p>
+        </div>
+        <nav class="end-column pages" aria-label="Footer">
+          <h3>Navigation</h3>
+          <ul>
+            {pages.map(({ name, href }) => (
+              <li><a href={href}><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-type>{name}</span></a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="end-column">
+          <h3>Services</h3>
+          <ul>
+            {Object.values(services).map(({ name, href }) => (
+              <li><a href={href}><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-type>{name}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div class="end-base">
+        <img class="end-logo" src={logo.src} width={logo.width} height={logo.height} alt={company}>
+        <p class="rights"><span>All Rights Reserved</span> <i>|</i> <span>Copyright © 2026 <span>{company}.</span></span> <i>|</i> <span>Signature Design</span></p>
+        <a class="made" href="https://qadigitalads.com/en/home/" target="_blank" rel="noopener"><img src={qa.src} width="386" height="386" alt=""><span>Web Design and SEO Services <br>by <strong>QA Digital Ads</strong></span></a>
+      </div>
+    </div></div>
+  </div>
+</footer>
+
+<script>
+  import '../scripts/footer.js';
+</script>

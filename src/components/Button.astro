@@ -1,0 +1,16 @@
+---
+import Arrow from './Arrow.astro';
+
+// A link when it has href, otherwise a real button
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit';
+  variant?: 'secondary' | 'dark';
+  icon?: 'arrow' | 'phone';
+}
+
+const { href, type = 'button', variant, icon } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class:list={['button', variant]} href={href} type={href ? undefined : type}><span class="label"><slot /></span><Arrow icon={icon} /></Tag>

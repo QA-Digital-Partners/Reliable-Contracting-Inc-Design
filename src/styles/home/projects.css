@@ -1,0 +1,45 @@
+/* Projects: uppercase title over a staggered grid of horizontal and vertical photos */
+.projects { --edge: clamp(16px, 1.8vw, 32px); position: relative; z-index: 3; margin-top: -9svh; padding: clamp(52px, 6vw, 92px) var(--edge) clamp(90px, 10vw, 160px); background: var(--light); }
+.projects-head { margin-bottom: clamp(48px, 6vw, 96px); }
+.projects h2 { line-height: 0.98; letter-spacing: -0.045em; text-transform: uppercase; }
+.projects h2 > * { display: block; white-space: nowrap; }
+.projects h2 b { margin-left: 1.95em; }
+.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(56px, 7.8vw, 130px) clamp(12px, 1.15vw, 20px); align-items: start; margin: 0; padding: 0; list-style: none; }
+.projects-grid li { scroll-margin-top: 20px; }
+.projects-grid li:nth-child(3), .projects-grid li:nth-child(6) { width: 83%; }
+.projects-grid li:nth-child(6) { justify-self: end; }
+.project { display: block; color: var(--ink); text-decoration: none; }
+.project-photo { position: relative; display: block; overflow: hidden; }
+.project-photo img { display: block; width: 100%; height: auto; transition: transform 1800ms cubic-bezier(0.2, 0.6, 0.2, 1); }
+.project-photo::after { content: ""; position: absolute; inset: 0; background: var(--carbon); opacity: 0; pointer-events: none; transition: opacity 2000ms var(--ease); }
+.project-line { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: -0.005em; text-transform: uppercase; }
+.project-name { display: flex; gap: 22px; }
+.project-name > span { flex: none; }
+/* The label on the right rolls up to "View project" */
+.project-side { flex: none; display: grid; height: 20px; overflow: hidden; color: var(--muted); font-weight: 500; text-align: right; }
+.project-side > span { grid-area: 1 / 1; display: flex; justify-content: flex-end; align-items: center; gap: 6px; transition: transform var(--soft) var(--ease); }
+.project-side > span + span { transform: translateY(100%); color: var(--blue); font-weight: 700; }
+.project-side svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; }
+.project:is(:hover, :focus-visible) img { transform: scale(1.035); }
+.project:is(:hover, :focus-visible) .project-side > span { transform: translateY(-100%); }
+.project:is(:hover, :focus-visible) .project-side > span + span { transform: none; }
+.projects-more { display: flex; justify-content: center; margin-top: clamp(56px, 6vw, 96px); }
+/* Each photo comes out of black while it settles, then its line of text */
+.projects.moving li:not(.in) img { transform: scale(1.1); }
+.projects.moving li:not(.in) .project-photo::after { opacity: 1; }
+.projects.moving .project-line { transition: opacity 900ms var(--ease) 700ms, transform 1100ms cubic-bezier(0.2, 0.6, 0.2, 1) 700ms; }
+.projects.moving li:not(.in) .project-line { opacity: 0; transform: translateY(14px); }
+.projects.moving .projects-grid li:nth-child(even) :is(.project-photo img, .project-photo::after) { transition-delay: 160ms; }
+@media (max-width: 860px) {
+  .project-line { font-size: 13px; gap: 12px; }
+  .project-name { gap: 12px; }
+}
+@media (max-width: 600px) {
+  .projects { --edge: var(--gutter); }
+  .projects h2 b { margin-left: 0; }
+  .projects-grid { grid-template-columns: minmax(0, 1fr); row-gap: 46px; }
+  .project-line { flex-direction: column; gap: 2px; }
+  .project-side { justify-content: start; margin-left: 38px; }
+  .project-side > span { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .projects { margin-top: 0; } .project * { transition: none !important; } }

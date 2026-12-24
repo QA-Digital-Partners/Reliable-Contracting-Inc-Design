@@ -1,0 +1,108 @@
+---
+import Arrow from '../Arrow.astro';
+import card1 from '../../assets/img/services/card-1.jpg';
+import card2 from '../../assets/img/services/card-2.jpg';
+import card3 from '../../assets/img/services/card-3.jpg';
+import card4 from '../../assets/img/services/card-4.jpg';
+import card5 from '../../assets/img/services/card-5.jpg';
+import '../../styles/home/services.css';
+
+// Each photo is put together as panel strips (slats) or punched holes (holes)
+const cards = [
+  {
+    id: 'panels',
+    photo: card1,
+    alt: 'Long commercial building clad in flat gray metal panels, with a glass entrance',
+    position: '62% 50%',
+    arrival: 'slats',
+    title: 'Architectural Metal <br>Panel Installation',
+    name: 'Architectural Metal Panel Installation',
+    text: [
+      { drawing: 'M1 1h62v62H1zM22 1v62M43 1v62M1 36h21M22 24h21M43 44h20', html: 'Metal wall panels are at the center of our work. We provide architectural metal panel installation on commercial and industrial buildings, aligning seams, reveals and trims to the drawings so the exterior wall reads as one finished surface.' },
+      { drawing: 'M1 1h62v62H1zM32 1v62M1 22h31M1 43h31M42 12h.1M54 12h.1M42 25h.1M54 25h.1M42 38h.1M54 38h.1M42 51h.1M54 51h.1', html: '<strong>Metal Panel Systems.</strong> Solid and perforated exterior panels, installed by the same crew so both systems meet cleanly on the elevation.' },
+    ],
+  },
+  {
+    id: 'perforated',
+    photo: card2,
+    alt: 'Parking structure screened with perforated metal panels',
+    position: '62% 50%',
+    arrival: 'holes',
+    title: 'Perforated Metal <br>Panel Installation',
+    name: 'Perforated Metal Panel Installation',
+    text: [
+      { drawing: 'M1 1h62v62H1zM18 14a4 4 0 1 1-8 0a4 4 0 1 1 8 0M36 14a4 4 0 1 1-8 0a4 4 0 1 1 8 0M54 14a4 4 0 1 1-8 0a4 4 0 1 1 8 0M18 32a4 4 0 1 1-8 0a4 4 0 1 1 8 0M36 32a4 4 0 1 1-8 0a4 4 0 1 1 8 0M54 32a4 4 0 1 1-8 0a4 4 0 1 1 8 0M18 50a4 4 0 1 1-8 0a4 4 0 1 1 8 0M36 50a4 4 0 1 1-8 0a4 4 0 1 1 8 0M54 50a4 4 0 1 1-8 0a4 4 0 1 1 8 0', html: 'When a design calls for an open, patterned surface, we install perforated metal panels with hole patterns kept in line across adjoining panels, so the finished face looks continuous from the ground.' },
+    ],
+  },
+  {
+    id: 'sheet-metal',
+    photo: card3,
+    alt: 'Brushed sheet metal trim meeting at a roof corner above dark wall panels',
+    position: '80% 50%',
+    arrival: 'slats',
+    title: 'Architectural Sheet <br>Metal Systems',
+    name: 'Architectural Sheet Metal Systems',
+    text: [
+      { drawing: 'M1 1h62v62H1zM1 18h26v14h12v14h24M1 25h19v14h12v14h31', html: 'We install architectural sheet metal systems, the trims and transitions where panels meet roofs, openings and adjoining materials.' },
+      { drawing: 'M1 1h62v62H1zM1 32h31V1M32 32l31 31M12 1v31M22 1v31M32 44h9M32 54h19', html: 'With this work on the same subcontract as your panels, one crew handles every junction with the same detailing.' },
+    ],
+  },
+  {
+    id: 'finishes',
+    photo: card4,
+    alt: 'Building entrance combining dark, satin and brushed metal finishes',
+    position: '66% 50%',
+    arrival: 'slats',
+    title: 'Architectural <br>Metal Finishes',
+    name: 'Architectural Metal Finishes',
+    text: [
+      { drawing: 'M1 1h62v62H1zM1 22L22 1M1 40L40 1M1 58L58 1M14 63L63 14M32 63L63 32M50 63L63 50', html: 'Exposed metal is judged on its finish, and inconsistency between elevations is hard to correct late in a project. We handle architectural metal finishes within our scope, so the appearance your specifications call for carries consistently across each elevation.' },
+      { drawing: 'M1 1h62v62H1zM12 63V26l20-13 20 13v37M18 63V30l14-9 14 9v33M32 13v8', html: 'These scopes finish the envelope’s most exposed surfaces and edges, and we can carry them alongside the panel and sheet metal installation on the same project.' },
+    ],
+  },
+  {
+    id: 'coping',
+    photo: card5,
+    alt: 'Two installers on a lift fitting metal trim over a window',
+    position: '82% 50%',
+    arrival: 'slats',
+    title: 'Coping &amp; Flashing <br>Installation',
+    name: 'Coping & Flashing Installation',
+    text: [
+      { drawing: 'M1 1h62v62H1zM10 30V18h44v12M16 24h32M20 24v39M44 24v39', html: 'We install metal coping and flashing at parapets, wall caps and transitions.' },
+      { drawing: 'M1 1h62v62H1zM1 14h30v10l7 5M22 24v39M42 34l3 6a3.4 3.4 0 1 1-6 0zM52 44l3 6a3.4 3.4 0 1 1-6 0z', html: 'These details direct water away from the wall and protect the building envelope at its most exposed edges.' },
+    ],
+  },
+];
+---
+
+<section class="services" id="services">
+  <div class="services-intro">
+    <h2 data-letters>The Full Architectural Metal Scope, <b>One Subcontractor</b></h2>
+    <p data-words>Wall panels, perforated panels, sheet metal, finishes, coping and flashing: you can award each of these envelope packages under a single subcontract and coordinate one specialty trade.</p>
+  </div>
+  {/* Each card holds still while the next one slides over it. Links: point them to each service's page once it exists */}
+  <div class="cards" id="cards">
+    {cards.map(card => (
+      <Fragment>
+        <span class="stop" id={card.id}></span>
+        <article class="card"><div class="card-inner">
+          <div class:list={['card-photo', 'full', card.arrival]}><img src={card.photo.src} alt={card.alt} style={`object-position: ${card.position}`}></div>
+          <h3 data-letters set:html={card.title} />
+          <div class="card-text">
+            {card.text.map(({ drawing, html }) => (
+              <div><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d={drawing}/></svg><p set:html={html} /></div>
+            ))}
+          </div>
+          <a href={`#${card.id}`}><span class="glass">Learn More About {card.name}<Arrow /></span></a>
+        </div></article>
+        <div class="hold"></div>
+      </Fragment>
+    ))}
+  </div>
+  <div class="more-cursor" id="more-cursor" aria-hidden="true"><span>More info</span></div>
+</section>
+
+<script>
+  import '../../scripts/home/services.js';
+</script>

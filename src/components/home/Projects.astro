@@ -1,0 +1,39 @@
+---
+import Button from '../Button.astro';
+import project1 from '../../assets/img/projects/1.jpg';
+import project2 from '../../assets/img/projects/2.jpg';
+import project3 from '../../assets/img/projects/3.jpg';
+import project4 from '../../assets/img/projects/4.jpg';
+import project5 from '../../assets/img/projects/5.jpg';
+import project6 from '../../assets/img/projects/6.jpg';
+import '../../styles/home/projects.css';
+
+const projects = [
+  { name: 'Commercial Metal-Clad Facade', photo: project1, alt: 'Four-story office building clad in bronze and dark standing-seam metal panels' },
+  { name: 'Ribbed Metal Warehouse', photo: project2, alt: 'Warehouse corner clad in blue ribbed metal panels with dark trim' },
+  { name: 'Perforated Parking Screen', photo: project3, alt: 'Parking structure wrapped in perforated aluminum panels' },
+  { name: 'Champagne Panel Facade', photo: project4, alt: 'Building corner with champagne-colored metal panels and dark ribbed accents' },
+  { name: 'Corrugated Metal Facility', photo: project5, alt: 'Long corrugated metal building with a dark panel entry' },
+  { name: 'Metal Panel Entry Canopy', photo: project6, alt: 'White metal panel entry canopy beside dark perforated panels' },
+];
+---
+
+<section class="projects" id="projects">
+  <div class="projects-head">
+    <h2 data-letters><span>Featured</span> <b>Projects</b></h2>
+  </div>
+  {/* Each project will have its own page: point these links and the button to them once they exist */}
+  <ul class="projects-grid" id="projects-grid">
+    {projects.map(({ name, photo, alt }, i) => (
+      <li id={`project-${i + 1}`}><a class="project" href={`#project-${i + 1}`}>
+        <span class="project-photo"><img src={photo.src} width={photo.width} height={photo.height} loading="lazy" alt={alt}></span>
+        <span class="project-line"><span class="project-name"><span>(0{i + 1})</span> {name}</span><span class="project-side"><span>Concept example</span><span>View project <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></span>
+      </a></li>
+    ))}
+  </ul>
+  <div class="projects-more"><Button href="#projects" variant="dark">View All Projects</Button></div>
+</section>
+
+<script>
+  import '../../scripts/home/projects.js';
+</script>

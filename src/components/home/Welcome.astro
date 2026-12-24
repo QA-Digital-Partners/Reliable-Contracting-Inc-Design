@@ -1,0 +1,18 @@
+---
+import welcome from '../../assets/img/welcome.jpg';
+import '../../styles/home/welcome.css';
+---
+
+<section class="welcome" id="welcome"><div class="wrap">
+  <h2 data-letters>Welcome to <br><b>Reliable Contracting Inc.</b></h2>
+  <div class="welcome-photo">
+    <div class="frame"><img src={welcome.src} alt="Commercial building entrance clad in dark metal panels and light standing seam"></div>
+    <div class="seal">
+      <svg viewBox="0 0 200 200" role="img" aria-label="20+ years of hands-on experience">
+        <path id="seal-path" d="M100,100 m0,76 a76,76 0 1,1 0.01,0" fill="none"/>
+        <text><textPath href="#seal-path" textLength="470" lengthAdjust="spacing">20+ years of hands-on experience •</textPath></text>
+      </svg>
+    </div>
+  </div>
+  <p id="intro" data-words>We are an owner-led specialty firm installing architectural metal systems for commercial, industrial, and data center projects, and our owner brings more than 20 years of hands-on industry experience to every package we take on.</p>
+</div></section>

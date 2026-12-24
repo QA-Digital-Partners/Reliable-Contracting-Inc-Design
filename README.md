@@ -17,7 +17,7 @@ Astro no lee `design/`, así que los diseños nunca se publican con el sitio.
 
 | Página | Diseño | Astro |
 | --- | --- | --- |
-| Home | `design/index.html` | Sin pasar |
+| Home | `design/index.html` | `src/pages/index.astro` |
 
 ## Ver un diseño
 
@@ -38,4 +38,28 @@ npm run build    # compila en dist/
 npm run preview  # muestra lo compilado
 ```
 
-Todavía no hay páginas en `src/pages/`, por lo que `npm run build` termina bien pero genera un sitio vacío.
+### Dentro de `src/`
+
+| Ruta | Qué contiene |
+| --- | --- |
+| `pages/` | Una página por archivo. |
+| `layouts/Layout.astro` | Base de todas las páginas: ya incluye el header y el footer. |
+| `components/` | Piezas reutilizables: `Header`, `Footer`, `Button` y `Arrow`. |
+| `components/home/` | Las secciones del Home. |
+| `data/site.ts` | Teléfono, correo y enlaces que comparten el header y el footer. |
+| `styles/`, `scripts/` | CSS y animaciones, un archivo por componente o sección. |
+| `assets/img/` | Imágenes del sitio. |
+
+Una página nueva usa el mismo header y footer así; `current` marca en amarillo su lugar en el menú (`home`, `services`, `about` o `contact`):
+
+```astro
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About Us" description="..." current="about">
+  <!-- contenido -->
+</Layout>
+```
+
+Cuando exista cada página interna, basta con cambiar su enlace en `data/site.ts` para que se actualicen el header y el footer.

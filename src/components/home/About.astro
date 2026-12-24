@@ -1,0 +1,42 @@
+---
+import Button from '../Button.astro';
+import about from '../../assets/img/about.jpg';
+import '../../styles/home/about.css';
+---
+
+<section class="about" id="about">
+  <div class="about-head"><h2 data-letters>What Project Managers <b>Verify Before Awarding Work</b></h2></div>
+  <div class="about-stage"><div class="about-photo" id="about-photo"><img src={about.src} width="1672" height="941" loading="lazy" alt="Contractor in a white hard hat holding rolled drawings and looking up at a metal panel facade"></div></div>
+  <div class="about-text" id="about-text">
+    <p class="lead" data-rise>The coverage, licensing, and working standards below give your team a clear basis for evaluating us on your next bid.</p>
+    <div data-rise>
+      <h3>Workmanship Held to Specification</h3>
+      <p>We hold every installation to the drawings and specifications in your contract documents, because the finished building envelope reflects on your firm as much as it does on ours.</p>
+    </div>
+    <div data-rise>
+      <h3>Accountability for Our Scope</h3>
+      <p>We take responsibility for our crew and our work on your site and answer directly for every item in our scope, so your project team has one clear point of contact for it.</p>
+    </div>
+    <div data-rise>
+      <h3>Professional Conduct Onsite</h3>
+      <p>Our crews work with professionalism alongside your other trades and follow your site rules and coordination requirements on data center sites and other commercial builds.</p>
+    </div>
+    <ul>
+      <li data-rise>In business since 2022</li>
+      <li data-rise>Maryland Business License</li>
+      <li data-rise>Virginia Business License</li>
+      <li data-rise>Workers’ Compensation Insurance</li>
+      <li data-rise>General Liability Insurance</li>
+    </ul>
+    <p data-rise>Your subcontract sets the standard we work to, during installation and after it. Our warranty terms are set according to your contract conditions and the requirements of each project, so coverage on our scope aligns with the rest of your subcontract. When an item on our installation needs attention, we address it directly with your project team under those terms.</p>
+    <div class="about-actions" data-rise>
+      <Button href="#about" variant="dark">About Us</Button>
+      <Button href="#contact">Get a Free Quote</Button>
+    </div>
+  </div>
+  <div class="about-end"><p data-rise id="about-end">This is how we stand behind <b>the work we put on your building.</b></p></div>
+</section>
+
+<script>
+  import '../../scripts/home/about.js';
+</script>
