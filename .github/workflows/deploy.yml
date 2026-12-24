@@ -1,14 +1,66 @@
-# Punto de partida: reemplazar todo este contenido con el código del deploy.
-# Mientras tanto solo se puede ejecutar a mano y no publica nada.
-name: Deploy
+name: Deploy to SiteGround (FTP)
 
 on:
+  push:
+    branches: [main]
+    # Los cambios que solo tocan diseños o documentos no publican nada
+    paths:
+      - '**'
+      - '!design/**'
+      - '!docs/**'
+      - '!*.md'
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-siteground
+  cancel-in-progress: false
 
 jobs:
-  pendiente:
+  deploy:
+    name: Build and upload via FTP
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Deploy sin configurar"
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          # design/ no se descarga: queda fuera del build y de lo que se publica
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/design/
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '^22.23.4'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Astro site
+        run: npm run build
+
+      - name: Write contact form config (reCAPTCHA secret)
+        env:
+          RECAPTCHA_SECRET: ${{ secrets.RECAPTCHA_SECRET }}
+        run: |
+          if [ -z "$RECAPTCHA_SECRET" ]; then
+            echo "::warning::Falta el secret RECAPTCHA_SECRET: el sitio se despliega, pero el formulario de contacto no enviara correos hasta agregarlo (Settings > Secrets and variables > Actions)."
+            exit 0
+          fi
+          printf "<?php\nreturn ['recaptcha_secret' => '%s'];\n" "$RECAPTCHA_SECRET" > dist/contact-config.php
+
+      - name: Upload dist/ via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_TARGET }}
